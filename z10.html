@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>জীববিজ্ঞান ২য় পত্র — মানবদেহের প্রতিরক্ষা (৪৯টি MCQ)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #1e293b;
+      --bg-hover: #26354d;
+      --border: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --primary-glow: rgba(20, 184, 166, 0.18);
+      --correct: #22c55e;
+      --correct-bg: rgba(34, 197, 94, 0.14);
+      --wrong: #ef4444;
+      --wrong-bg: rgba(239, 68, 68, 0.14);
+      --confusion: #f59e0b;
+      --confusion-bg: rgba(245, 158, 11, 0.15);
+      --pdf-btn: #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .top-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .top-bar-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .brand span { font-size: 0.85rem; color: var(--text-muted); }
+
+    .top-stats { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.92rem; }
+    .pill {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px; font-weight: 600;
+    }
+    .pill.conf { border-color: rgba(245, 158, 11, 0.45); color: var(--confusion); }
+
+    .btn {
+      padding: 9px 18px; border: none; border-radius: 9px;
+      font-family: inherit; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-submit { background: var(--primary); color: #042f2e; }
+    .btn-submit:hover { background: #2dd4bf; }
+    .btn-pdf { background: var(--pdf-btn); color: #fff; }
+    .btn-pdf:hover { background: #2563eb; }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--bg-hover); }
+
+    .layout {
+      max-width: 1280px; margin: 20px auto; padding: 0 16px 60px;
+      display: grid; grid-template-columns: 1fr 310px; gap: 22px; align-items: start;
+    }
+
+    .subject-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary-glow); border-color: var(--primary); color: var(--primary);
+    }
+
+    .q-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 16px; scroll-margin-top: 85px; transition: border-color 0.2s ease;
+    }
+    .q-card.is-confused { border-color: var(--confusion); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25); }
+    .q-card.submitted-correct { border-color: var(--correct); }
+    .q-card.submitted-wrong { border-color: var(--wrong); }
+
+    .q-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .q-badge {
+      font-size: 0.8rem; font-weight: 600; padding: 2px 10px; border-radius: 999px;
+      background: var(--bg-elevated); color: var(--primary); border: 1px solid rgba(20, 184, 166, 0.3);
+    }
+    .q-actions { display: flex; gap: 8px; align-items: center; }
+    .mini-btn {
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 4px 10px; border-radius: 7px; font-family: inherit; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .mini-btn:hover { color: var(--text-main); border-color: #64748b; }
+    .mini-btn.confused-active { background: var(--confusion-bg); border-color: var(--confusion); color: var(--confusion); }
+
+    .q-title { font-size: 1.12rem; font-weight: 600; margin-bottom: 14px; color: var(--text-main); }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt-item {
+      display: flex; align-items: center; gap: 10px; background: var(--bg-elevated);
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 14px;
+      cursor: pointer; font-family: inherit; font-size: 0.98rem; color: var(--text-main); text-align: left;
+      transition: all 0.15s ease;
+    }
+    .opt-item:hover:not(:disabled) { background: var(--bg-hover); border-color: #64748b; }
+    .opt-item:disabled { cursor: default; }
+
+    .opt-circle {
+      width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #64748b;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; flex-shrink: 0;
+    }
+    .opt-item.selected { background: var(--primary-glow); border-color: var(--primary); }
+    .opt-item.selected .opt-circle { background: var(--primary); border-color: var(--primary); color: #042f2e; }
+    .opt-item.correct-ans { background: var(--correct-bg); border-color: var(--correct); color: #bbf7d0; }
+    .opt-item.correct-ans .opt-circle { background: var(--correct); border-color: var(--correct); color: #052e16; }
+    .opt-item.wrong-ans { background: var(--wrong-bg); border-color: var(--wrong); color: #fecaca; }
+    .opt-item.wrong-ans .opt-circle { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+
+    .exp-box {
+      margin-top: 14px; padding: 12px 15px; border-radius: 9px;
+      background: rgba(15, 23, 42, 0.75); border-left: 4px solid var(--primary);
+      font-size: 0.94rem; color: #cbd5e1; display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-status { font-weight: 700; margin-bottom: 4px; display: block; }
+
+    .omr-panel {
+      position: sticky; top: 76px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; max-height: calc(100vh - 94px);
+      display: flex; flex-direction: column;
+    }
+    .omr-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .omr-legend {
+      display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: var(--text-muted);
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .leg-item { display: flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    .omr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; overflow-y: auto; padding-right: 4px; }
+    .omr-cell {
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted);
+      border-radius: 7px; padding: 6px 2px; font-family: inherit; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; position: relative; text-align: center; transition: all 0.12s ease;
+    }
+    .omr-cell:hover { border-color: var(--primary); color: var(--text-main); }
+    .omr-cell.answered { background: var(--primary-glow); border-color: var(--primary); color: var(--primary); }
+    .omr-cell.confused::after {
+      content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--confusion);
+    }
+    .omr-cell.res-correct { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+    .omr-cell.res-wrong { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); }
+    .omr-cell.res-skipped { background: var(--bg-elevated); border-color: #475569; color: #64748b; }
+
+    #result-dashboard {
+      display: none; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 24px;
+    }
+    .score-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .final-mark-box {
+      background: var(--bg-elevated); border: 2px solid var(--primary);
+      border-radius: 14px; padding: 16px 24px; text-align: center;
+    }
+    .final-mark-box .num { font-size: 2.2rem; font-weight: 700; color: var(--primary); line-height: 1.1; }
+    .final-mark-box .lbl { font-size: 0.88rem; color: var(--text-muted); }
+
+    .breakdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; min-width: 280px; }
+    .b-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .b-card strong { display: block; font-size: 1.35rem; }
+    .b-card span { font-size: 0.84rem; color: var(--text-muted); }
+
+    .review-tabs { display: flex; gap: 10px; margin: 20px 0 14px; flex-wrap: wrap; }
+    .review-card { background: var(--bg-elevated); border-left: 4px solid var(--wrong); border-radius: 10px; padding: 15px; margin-bottom: 12px; }
+    .review-card.conf-only { border-left-color: var(--confusion); }
+
+    .mobile-omr-btn { display: none; }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
+      .mobile-omr-btn { display: inline-block; }
+      .omr-panel {
+        position: fixed; bottom: 0; left: 0; right: 0; top: auto; max-height: 62vh;
+        z-index: 200; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,0.6);
+        transform: translateY(105%); transition: transform 0.25s ease;
+      }
+      .omr-panel.open { transform: translateY(0); }
+    }
+
+    #print-sheet { display: none; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      .no-print { display: none !important; }
+      #print-sheet { display: block !important; }
+      .print-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px; }
+      .print-summary-box { border: 1.5px solid #0f172a; background: #f8fafc; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; page-break-inside: avoid; }
+      .print-summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; text-align: center; }
+      .print-stat { border: 1px solid #cbd5e1; background: #fff; padding: 6px; border-radius: 6px; }
+      .print-section-title { font-size: 12pt; font-weight: 700; margin: 16px 0 10px; padding: 5px 10px; border-left: 4px solid #0f172a; background: #f1f5f9; page-break-after: avoid; }
+      .print-item { margin-bottom: 11px; padding-bottom: 8px; border-bottom: 1px dashed #94a3b8; page-break-inside: avoid; }
+      .print-q { font-weight: 700; margin-bottom: 3px; }
+      .print-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin-bottom: 4px; font-size: 10pt; }
+      .print-ans { font-weight: 700; color: #0f766e; }
+      .print-user-wrong { font-weight: 700; color: #b91c1c; }
+      .print-conf-tag { font-weight: 700; color: #b45309; }
+      .print-exp { color: #1e293b; font-size: 9.6pt; margin-top: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <h1 id="exam-heading">জীববিজ্ঞান ২য় পত্র — মানবদেহের প্রতিরক্ষা</h1>
+        <span id="exam-subtext">পূর্ণমান: ৪৯ | প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে</span>
+      </div>
+      <div class="top-stats">
+        <span class="pill" id="stat-answered">উত্তরিত: ০/৪৯</span>
+        <span class="pill conf" id="stat-confused">কনফিউশন: ০</span>
+        <button class="btn btn-secondary mobile-omr-btn" onclick="toggleOMR()">OMR শিট</button>
+        <button class="btn btn-submit" id="submit-btn" onclick="submitExam()">পরীক্ষা সাবমিট করুন</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout no-print">
+    <main>
+      <section id="result-dashboard">
+        <div class="score-banner">
+          <div class="final-mark-box">
+            <div class="num" id="final-score">0.00</div>
+            <div class="lbl" id="final-score-lbl">চূড়ান্ত প্রাপ্ত নম্বর (৪৯ এর মধ্যে)</div>
+          </div>
+          <div class="breakdown-grid">
+            <div class="b-card"><strong style="color: var(--correct);" id="res-correct">০</strong><span>সঠিক (+১)</span></div>
+            <div class="b-card"><strong style="color: var(--wrong);" id="res-wrong">০</strong><span>ভুল (-০.২৫)</span></div>
+            <div class="b-card"><strong style="color: #94a3b8;" id="res-skipped">০</strong><span>স্কিপ (০)</span></div>
+            <div class="b-card"><strong style="color: var(--confusion);" id="res-confused">০</strong><span>কনফিউশন মার্ক</span></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
+          <button class="btn btn-pdf" onclick="downloadFullPDF()">মার্কস, ভুল, কনফিউশন ও সম্পূর্ণ সলভসহ PDF ডাউনলোড</button>
+          <button class="btn btn-secondary" onclick="resetExam()">আবার পরীক্ষা দিন</button>
+        </div>
+
+        <div class="review-tabs">
+          <button class="tab-btn active" id="rev-tab-wrong" onclick="switchReviewTab('wrong')">সব ভুল উত্তর (<span id="cnt-wrong">0</span>)</button>
+          <button class="tab-btn" id="rev-tab-conf" onclick="switchReviewTab('conf')">কনফিউশন মার্ক করা প্রশ্ন (<span id="cnt-conf">0</span>)</button>
+        </div>
+        <div id="review-list"></div>
+      </section>
+
+      <div class="subject-tabs" id="subject-tabs"></div>
+      <div id="questions-container"></div>
+    </main>
+
+    <aside class="omr-panel" id="omr-panel">
+      <div class="omr-title">
+        <span>OMR নেভিগেটর</span>
+        <button class="mini-btn mobile-omr-btn" onclick="toggleOMR()">বন্ধ করুন ✕</button>
+      </div>
+      <div class="omr-legend" id="omr-legend">
+        <span class="leg-item"><i class="dot" style="background: var(--primary);"></i> উত্তরিত</span>
+        <span class="leg-item"><i class="dot" style="background: var(--bg-elevated); border:1px solid #64748b;"></i> স্কিপ</span>
+        <span class="leg-item"><i class="dot" style="background: var(--confusion); border-radius:50%;"></i> কনফিউশন</span>
+      </div>
+      <div class="omr-grid" id="omr-grid"></div>
+    </aside>
+  </div>
+
+  <div id="print-sheet">
+    <div class="print-header">
+      <h2 id="print-heading">জীববিজ্ঞান ২য় পত্র — মানবদেহের প্রতিরক্ষা</h2>
+      <p>ফলাফল, ভুল উত্তর, কনফিউশন তালিকা ও সম্পূর্ণ সমাধান (১–৪৯)</p>
+    </div>
+    <div id="print-content"></div>
+  </div>
+
+  <script>
+    const EXAM_CONFIG = {
+      title: "জীববিজ্ঞান ২য় পত্র — মানবদেহের প্রতিরক্ষা",
+      subtitle: "প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে",
+      negativeMark: 0.25,
+      positiveMark: 1.0
+    };
+
+    const quizData = [
+      // অংশ ১: গুরুত্বপূর্ণ ২০টি MCQ (১–২০)
+      {
+        id: 1,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "যকৃতে অবস্থিত ম্যাক্রোফেজকে কি কোষ বলে?",
+        options: { A: "কুফার কোষ", B: "মাইক্রোগ্লিয়া", C: "ডেনড্রাইটিক কোষ", D: "অস্টিওব্লাস্ট" },
+        answer: "A",
+        explanation: "যকৃতের সাইনুসয়েডে অবস্থিত স্থায়ী ম্যাক্রোফেজগুলোকে কুফার কোষ (Kupffer cells) বলে, যা জীবাণু ও পুরনো লোহিত রক্তকণিকা ধ্বংস করে।"
+      },
+      {
+        id: 2,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "মানব দেহে সর্ববৃহৎ অঙ্গ কোনটি?",
+        options: { A: "যকৃত", B: "ত্বক", C: "মস্তিষ্ক", D: "প্লীহা" },
+        answer: "B",
+        explanation: "ত্বক (Skin) মানবদেহের সর্ববৃহৎ বাহ্যিক অঙ্গ, যা দেহের প্রথম প্রতিরক্ষা স্তর হিসেবে কাজ করে। (যকৃত হলো সর্ববৃহৎ গ্রন্থি বা অভ্যন্তরীণ অঙ্গ)।"
+      },
+      {
+        id: 3,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "দ্বিতীয় প্রতিরক্ষা স্তর এর অন্তর্ভুক্ত নয় কোনটি?",
+        options: { A: "ফ্যাগোসাইট", B: "সহজাত মারণ কোষ", C: "পাকস্থলির HCl", D: "কমপ্লিমেন্ট সিস্টেম" },
+        answer: "C",
+        explanation: "পাকস্থলির হাইড্রোক্লোরিক অ্যাসিড (HCl) প্রথম প্রতিরক্ষা স্তরের অন্তর্ভুক্ত। ফ্যাগোসাইট, সহজাত মারণ কোষ (NK cell) ও কমপ্লিমেন্ট সিস্টেম দ্বিতীয় প্রতিরক্ষা স্তরের অংশ।"
+      },
+      {
+        id: 4,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "নিচের কোনটি ভাইরাসকে নিষ্ক্রিয় করতে পারে? বা, ভাইরাস আক্রান্ত কোষ থেকে নিঃসৃত হয় কোনটি?",
+        options: { A: "হরমোন", B: "ইন্টারফেরন", C: "ব্যাকটেরিয়া", D: "রাইবোজোম" },
+        answer: "B",
+        explanation: "ভাইরাস আক্রান্ত কোষ থেকে ইন্টারফেরন (Interferon) নামক প্রতিরক্ষামূলক গ্লাইকোপ্রোটিন নিঃসৃত হয়, যা পার্শ্ববর্তী সুস্থ কোষকে ভাইরাস সংক্রমণ থেকে রক্ষা করে।"
+      },
+      {
+        id: 5,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "কোষীয় ময়লা গ্রাস করে ধাঙ্গর কোষ হিসেবে কে কাজ করে?",
+        options: { A: "নিউট্রোফিল", B: "লিম্ফোসাইট", C: "ম্যাক্রোফেজ", D: "মনোসাইট" },
+        answer: "C",
+        explanation: "ম্যাক্রোফেজ ফ্যাগোসাইটোসিস প্রক্রিয়ায় মৃত কোষ, কোষীয় ধ্বংসাবশেষ ও জীবাণু ভক্ষণ করে দেহ পরিষ্কার রাখে বলে একে 'ধাঙ্গর কোষ' (Scavenger cell) বলে।"
+      },
+      {
+        id: 6,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "নিচের কোনটি গ্রানুলোসাইট নয়?",
+        options: { A: "নিউট্রোফিল", B: "মনোসাইট", C: "ইওসিনোফিল", D: "বেসোফিল" },
+        answer: "B",
+        explanation: "মনোসাইট ও লিম্ফোসাইট হলো অ্যাগ্রানুলোসাইট (দানাবিহীন শ্বেতকণিকা)। নিউট্রোফিল, ইওসিনোফিল ও বেসোফিল হলো গ্রানুলোসাইট।"
+      },
+      {
+        id: 7,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "মানবদেহের জ্বর সৃষ্টির জন্য দায়ী—",
+        options: { A: "হিস্টামিন", B: "ইন্টারফেরন", C: "প্রোস্টাগ্লান্ডিন", D: "সেরোটোনিন" },
+        answer: "C",
+        explanation: "পাইরোজেনের প্রভাবে হাইপোথ্যালামাসে প্রোস্টাগ্লান্ডিন (Prostaglandin E2) সংশ্লেষিত হয়, যা দেহের তাপমাত্রার সেট-পয়েন্ট বাড়িয়ে জ্বর সৃষ্টি করে।"
+      },
+      {
+        id: 8,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "ভ্যাক্সিনেশন কোন ধরনের প্রতিরক্ষা ব্যবস্থার অন্তর্ভুক্ত?",
+        options: { A: "প্রাকৃতিক সক্রিয় প্রতিরক্ষা", B: "কৃত্রিম সক্রিয় প্রতিরক্ষা", C: "প্রাকৃতিক অক্রিয় প্রতিরক্ষা", D: "কৃত্রিম অক্রিয় প্রতিরক্ষা" },
+        answer: "B",
+        explanation: "ভ্যাক্সিন বা টিকার মাধ্যমে দুর্বল বা মৃত জীবাণু প্রবেশ করিয়ে দেহে নিজস্ব অ্যান্টিবডি তৈরি করানো হয় বলে এটি কৃত্রিম সক্রিয় প্রতিরক্ষা (Artificial active immunity)।"
+      },
+      {
+        id: 9,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "নিচের কোনটি সহজাত প্রতিরক্ষার উদাহরণ নয়?",
+        options: { A: "প্রজাতিগত প্রতিরক্ষা", B: "গোষ্ঠীগত প্রতিরক্ষা", C: "ব্যক্তিগত প্রতিরক্ষা", D: "সক্রিয় প্রতিরক্ষা" },
+        answer: "D",
+        explanation: "প্রজাতিগত, গোষ্ঠীগত ও ব্যক্তিগত প্রতিরক্ষা সহজাত প্রতিরক্ষার (Innate immunity) প্রকারভেদ। সক্রিয় প্রতিরক্ষা হলো অর্জিত প্রতিরক্ষার অংশ।"
+      },
+      {
+        id: 10,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "সহজাত প্রতিরক্ষা ব্যবস্থায় ভূমিকা পালনকারী প্রধান কোষ কোনটি?",
+        options: { A: "ম্যাক্রোফেজ", B: "নিউট্রোফিল", C: "NK কোষ", D: "কমপ্লিমেন্ট" },
+        answer: "C",
+        explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (c) NK কোষ (Natural Killer cell — যা ভাইরাস আক্রান্ত ও টিউমার কোষ ধ্বংস করে সহজাত প্রতিরক্ষায় গুরুত্বপূর্ণ ভূমিকা রাখে)।"
+      },
+      {
+        id: 11,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "রসভিত্তিক অনাক্রম্যতায় কোনটি প্রধান ভূমিকা পালন করে?",
+        options: { A: "B-লিম্ফোসাইট", B: "T-লিম্ফোসাইট", C: "ম্যাক্রোফেজ", D: "নিউট্রোফিল" },
+        answer: "A",
+        explanation: "B-লিম্ফোসাইট প্লাজমা কোষে রূপান্তরিত হয়ে অ্যান্টিবডি উৎপাদনের মাধ্যমে রসভিত্তিক বা হিউমোরাল অনাক্রম্যতায় (Humoral immunity) প্রধান ভূমিকা পালন করে।"
+      },
+      {
+        id: 12,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "কোন রক্তকণিকা দেহে antibody তৈরি করে?",
+        options: { A: "বেসোফিল", B: "অণুচক্রিকা", C: "বি-লিম্ফোসাইট", D: "নিউট্রোফিল" },
+        answer: "C",
+        explanation: "বি-লিম্ফোসাইট (B-lymphocyte) অ্যান্টিজেনের উদ্দীপনায় প্লাজমা কোষে পরিণত হয়ে অ্যান্টিবডি নিঃসরণ করে।"
+      },
+      {
+        id: 13,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "ব্যাকটেরিয়া ধ্বংসে অ্যান্টিবডিকে সহায়তা করে কোনটি?",
+        options: { A: "কমপ্লিমেন্ট সিস্টেম", B: "ভ্যাক্সিন", C: "ইন্টারফেরন", D: "অণুচক্রিকা" },
+        answer: "A",
+        explanation: "রক্তরসের প্রায় ২০ ধরনের প্লাজমা প্রোটিন নিয়ে গঠিত কমপ্লিমেন্ট সিস্টেম ব্যাকটেরিয়া ধ্বংসে অ্যান্টিবডির কার্যকারিতা বহুগুণ বাড়িয়ে দেয়।"
+      },
+      {
+        id: 14,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "মাতৃদুগ্ধে কোন ধরনের immunoglobulin থাকে?",
+        options: { A: "IgE", B: "IgD", C: "IgM", D: "IgA" },
+        answer: "D",
+        explanation: "মাতৃদুগ্ধ ও শালদুধে IgA ইমিউনোগ্লোবিউলিন থাকে, যা নবজাতককে প্যাসিভ ইমিউনিটি প্রদান করে।"
+      },
+      {
+        id: 15,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "ABO ব্লাড গ্রুপের রক্তকণিকায় নিচের কোন অ্যান্টিবডি পাওয়া যায়?",
+        options: { A: "IgG", B: "IgM", C: "IgD", D: "IgA" },
+        answer: "B",
+        explanation: "ABO ব্লাড গ্রুপের অ্যান্টি-A ও অ্যান্টি-B অ্যান্টিবডিগুলো প্রধানত IgM প্রকৃতির হয়।"
+      },
+      {
+        id: 16,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "নিচের কোন এন্টিবডি প্রদাহ সাড়া সক্রিয় করে ?",
+        options: { A: "IgA", B: "IgD", C: "IgE", D: "IgG" },
+        answer: "C",
+        explanation: "IgE অ্যান্টিবডি মাস্ট কোষ ও বেসোফিলকে উদ্দীপ্ত করে হিস্টামিন নিঃসরণের মাধ্যমে অ্যালার্জি ও প্রদাহ সাড়া (Inflammatory response) সক্রিয় করে।"
+      },
+      {
+        id: 17,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "অধিকাংশ অ্যান্টিজেন যে ধরনের পদার্থ-",
+        options: { A: "প্রোটিন", B: "পলিস্যাকারাইড", C: "গ্লাইকো প্রোটিন", D: "শর্করা" },
+        answer: "A",
+        explanation: "অধিকাংশ অ্যান্টিজেন রাসায়নিকভাবে প্রোটিন ধর্মী (কিছু ক্ষেত্রে পলিস্যাকারাইড বা লিপোপ্রোটিনও হতে পারে)।"
+      },
+      {
+        id: 18,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "জলাতঙ্ক রোগের প্রতিষেধক কে আবিষ্কার করেন?",
+        options: { A: "এডওয়ার্ড জেনার", B: "লুই পাস্তুর", C: "ইবনে সিনা", D: "আলেকজান্ডার ফ্লেমিং" },
+        answer: "B",
+        explanation: "ফরাসি বিজ্ঞানী লুই পাস্তুর (Louis Pasteur) ১৮৮৫ সালে জলাতঙ্ক (Rabies) রোগের প্রতিষেধক বা টিকা আবিষ্কার করেন।"
+      },
+      {
+        id: 19,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "কোনটি attenuated টিকা?",
+        options: { A: "Diphtheria vaccine", B: "BCG vaccine", C: "Hepatitis B vaccine", D: "Tetanus vaccine" },
+        answer: "B",
+        explanation: "BCG (Bacillus Calmette–Guérin) হলো জীবিত কিন্তু দুর্বলকৃত বা অ্যাটেনুয়েটেড (Live attenuated) ব্যাকটেরিয়াল ভ্যাক্সিন।"
+      },
+      {
+        id: 20,
+        subject: "গুরুত্বপূর্ণ MCQ (১-২০)",
+        q: "নিচের কোনটি টক্সয়েড (Toxoid) ভ্যাকসিন?",
+        options: { A: "হাম", B: "পোলিও", C: "ডিপথেরিয়া", D: "টাইফয়েড" },
+        answer: "C", explanation: "ডিপথেরিয়া ও টিটেনাস ভ্যাকসিন জীবাণুর নিষ্ক্রিয়কৃত বিষ বা টক্সয়েড (Toxoid) থেকে তৈরি করা হয়।"
+      },
+
+      // অংশ ২: অনুশীলনীর গুরুত্বপূর্ণ MCQ (২১–৪৯)
+      {
+        id: 21,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "মানবদেহের স্থায়ী সংক্রমণ নিয়ন্ত্রণে কাজ করে কোনটি?",
+        options: { A: "দেহকোষ", B: "জনন কোষ", C: "স্মৃতিকোষ", D: "Nk কোষ" },
+        answer: "C",
+        explanation: "স্মৃতিকোষ (Memory cells) পূর্ববর্তী সংক্রমণের তথ্য দীর্ঘদিন মনে রাখে এবং একই জীবাণু পুনরায় আক্রমণ করলে দ্রুত প্রতিরোধ গড়ে তোলে।"
+      },
+      {
+        id: 22,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "রোগ জীবাণুর প্রতিরোধ ব্যবস্থার নাম কী?",
+        options: { A: "প্রতিরক্ষা", B: "ইমিউনোলজি", C: "আত্মরক্ষা", D: "ইমিউনতন্ত্র" },
+        answer: "A",
+        explanation: "রোগজীবাণুর আক্রমণ থেকে দেহকে রক্ষা করার সামগ্রিক ব্যবস্থাকে প্রতিরক্ষা (Immunity) বলে।"
+      },
+      {
+        id: 23,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "নিউট্রোফিল কোনটিকে ধ্বংস করে?",
+        options: { A: "ভাইরাস", B: "শৈবাল", C: "ছত্রাক", D: "ব্যাকটেরিয়া" },
+        answer: "D",
+        explanation: "নিউট্রোফিল ফ্যাগোসাইটোসিস প্রক্রিয়ায় প্রধানত ব্যাকটেরিয়া ভক্ষণ ও ধ্বংস করে।"
+      },
+      {
+        id: 24,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "কোনটি জিনের বহিঃপ্রকাশ এর ফলে ঘটে?",
+        options: { A: "সহজাত প্রতিরক্ষা", B: "প্রত্যক্ষ প্রতিরক্ষা", C: "পরোক্ষ প্রতিরক্ষা", D: "অর্জিত প্রতিরক্ষা" },
+        answer: "A",
+        explanation: "সহজাত প্রতিরক্ষা জন্মগতভাবে বংশপরম্পরায় জিনগত বৈশিষ্ট্যের বহিঃপ্রকাশের মাধ্যমে প্রাপ্ত হয়।"
+      },
+      {
+        id: 25,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "অ্যান্টিবডির ভারী শৃঙ্খলের আণবিক ওজন কত?",
+        options: { A: "২০ – ৭০ KD", B: "৫০ – ৭০ KD", C: "৫০ – ৬০ KD", D: "৬০ – ৮০ KD" },
+        answer: "B",
+        explanation: "অ্যান্টিবডির ভারী শৃঙ্খলের (Heavy chain) আণবিক ওজন প্রায় ৫০–৭০ কিলোডাল্টন (KD) এবং হালকা শৃঙ্খলের ওজন প্রায় ২৩–২৫ KD।"
+      },
+      {
+        id: 26,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "মায়ের দুধে কোন ধরনের ইমিউনোগ্লোবিউলিন পাওয়া যায়?",
+        options: { A: "IgM", B: "IgG", C: "IgE", D: "IgA" },
+        answer: "D",
+        explanation: "মায়ের দুধে প্রধানত IgA ইমিউনোগ্লোবিউলিন পাওয়া যায়।"
+      },
+      {
+        id: 27,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "লাইসোজাইম এনজাইম ব্যাকটেরিয়ার যে কোষ প্রাচীরকে বিগলিত করে নষ্ট করে-",
+        options: { A: "ডাইস্যাকারাইড নির্মিত", B: "ট্রাইস্যাকারাইড নির্মিত", C: "পলিস্যাকারাইড নির্মিত", D: "মনোস্যাকারাইড নির্মিত" },
+        answer: "C",
+        explanation: "অশ্রু ও লালায় অবস্থিত লাইসোজাইম এনজাইম ব্যাকটেরিয়ার পলিস্যাকারাইড (পেপটিডোগ্লাইক্যান) নির্মিত কোষপ্রাচীর আর্দ্রবিশ্লেষণ করে ধ্বংস করে।"
+      },
+      {
+        id: 28,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "গুটি বসন্তের টিকা আবিষ্কার করেন কোন বিজ্ঞানী?",
+        options: { A: "ক্যালমিটি গুরিন", B: "লুই পাস্তুর", C: "এডওয়ার্ড জেনার", D: "আলবার্ট ক্যালমিটি" },
+        answer: "C",
+        explanation: "১৭৯৬ সালে ব্রিটিশ চিকিৎসক এডওয়ার্ড জেনার (Edward Jenner) সর্বপ্রথম গুটি বসন্তের (Smallpox) টিকা আবিষ্কার করেন।"
+      },
+      {
+        id: 29,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "নিচের কোন অঙ্গটি মানবদেহের প্রথম প্রতিরক্ষা স্তরের অন্তর্ভুক্ত?",
+        options: { A: "ত্বক", B: "পরিপাক গ্রন্থি", C: "রক্ত", D: "অ্যান্টিবডি" },
+        answer: "A",
+        explanation: "ত্বক ও মিউকাস ঝিল্লি মানবদেহের প্রথম প্রতিরক্ষা স্তরের ভৌত প্রতিবন্ধক হিসেবে কাজ করে।"
+      },
+      {
+        id: 30,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "দেহে স্বাভাবিক অবস্থায় ভাইরাসের বিরুদ্ধে প্রতিরোধ গড়ে তোলে কোনটি?",
+        options: { A: "কমপ্লিমেন্ট সিস্টেম", B: "ভ্যাক্সিন", C: "ইন্টারফেরন", D: "ম্যাক্রোফেজ" },
+        answer: "C",
+        explanation: "ইন্টারফেরন দেহে ভাইরাসের বংশবৃদ্ধি ব্যাহত করে স্বাভাবিক প্রতিরক্ষা গড়ে তোলে।"
+      },
+      {
+        id: 31,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "ব্যাকটেরিয়া ধ্বংসে অ্যান্টিবডিকে সহায়তা করে কোনটি?",
+        options: { A: "কমপ্লিমেন্ট সিস্টেম", B: "ভ্যাক্সিন", C: "ইন্টারফেরন", D: "ম্যাক্রোফেজ" },
+        answer: "A",
+        explanation: "কমপ্লিমেন্ট সিস্টেম অ্যান্টিবডির সাথে যুক্ত হয়ে ব্যাকটেরিয়ার কোষঝিল্লি ছিদ্র করে ধ্বংস করতে সহায়তা করে।"
+      },
+      {
+        id: 32,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "স্মৃতিকোষ কোন ধরনের রক্তকণিকা?",
+        options: { A: "লিম্ফোসাইট", B: "মনোসাইট", C: "নিউট্রোফিল", D: "ম্যাক্রোফেজ" },
+        answer: "A",
+        explanation: "স্মৃতিকোষ বা মেমোরি সেল মূলত দীর্ঘজীবী B ও T লিম্ফোসাইট রক্তকণিকা।"
+      },
+      {
+        id: 33,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "দেহের প্রধান সৈনিক হিসেবে কাজ করে কোনটি?",
+        options: { A: "অ্যান্টিজেন", B: "অ্যান্টিবডি", C: "প্রোটিন", D: "গ্লোবিউলিন" },
+        answer: "B",
+        explanation: "অ্যান্টিবডি সরাসরি জীবাণু বা অ্যান্টিজেনকে নিষ্ক্রিয় ও ধ্বংস করে দেহের প্রধান সৈনিক হিসেবে কাজ করে।"
+      },
+      {
+        id: 34,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "কোন রোগের কারণে মানুষের শ্বেত রক্ত কণিকার ম্যাক্রোফেজ ও T₄ লিম্ফোসাইট ধ্বংস হয়?",
+        options: { A: "এইডস", B: "গনোরিয়া", C: "সিফিলিস", D: "ট্রাইসোমি" },
+        answer: "A",
+        explanation: "HIV সংক্রমণের ফলে সৃষ্ট এইডস (AIDS) রোগে শ্বেত রক্তকণিকার ম্যাক্রোফেজ ও হেল্পার T₄ লিম্ফোসাইট ধ্বংসপ্রাপ্ত হয়।"
+      },
+      {
+        id: 35,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "বুকের দুধে কোন ইমিউনোগ্লোবিন (Ig) থাকে?",
+        options: { A: "IgE", B: "IgA", C: "IgM", D: "IgG" },
+        answer: "B",
+        explanation: "বুকের দুধে (বিশেষ করে শালদুধে) IgA ইমিউনোগ্লোবিন থাকে।"
+      },
+      {
+        id: 36,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "প্রথম প্রতিরক্ষা স্তরের উদাহরণ নিচের কোনটি?",
+        options: { A: "ইন্টারফেরন", B: "সহজাত মারণ কোষ", C: "সিরুমেন", D: "ম্যাক্রোফেজ" },
+        answer: "C",
+        explanation: "কানের খৈল বা সিরুমেন (Cerumen) বহিঃকর্ণে জীবাণু প্রবেশে বাধা দিয়ে প্রথম প্রতিরক্ষা স্তর হিসেবে কাজ করে।"
+      },
+      {
+        id: 37,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "দ্বিতীয় প্রতিরক্ষা স্তরে ভূমিকা রাখে কোনটি?",
+        options: { A: "ফ্যাগোসাইট", B: "লাইসোজাইম", C: "স্পার্মিন", D: "সিরুমেন" },
+        answer: "A",
+        explanation: "ফ্যাগোসাইট (নিউট্রোফিল ও ম্যাক্রোফেজ) দ্বিতীয় প্রতিরক্ষা স্তরে জীবাণু ভক্ষণ করে। লাইসোজাইম, স্পার্মিন ও সিরুমেন প্রথম স্তরের অংশ।"
+      },
+      {
+        id: 38,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "ইন্টারফেরনের ক্ষেত্রে নিচের কোনটি সঠিক?",
+        options: { A: "অনাক্রম্যতা স্পেসিফিক", B: "গাঠনিক উপাদান লিপোপ্রোটিন", C: "T লিম্ফোসাইট হতে উৎপন্ন হয়", D: "ব্যাকটেরিয়ার বংশবৃদ্ধিতে ব্যাঘাত ঘটায়" },
+        answer: "A",
+        explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (a) অনাক্রম্যতা স্পেসিফিক (প্রজাতি-নির্দিষ্ট বা host-species specific)।"
+      },
+      {
+        id: 39,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "নিচের কোনটি তৃতীয় প্রতিরক্ষা স্তর নয়?",
+        options: { A: "লিম্ফোসাইট", B: "অ্যান্টিবডি", C: "স্মৃতিকোষ", D: "ইন্টারফেরন" },
+        answer: "D",
+        explanation: "ইন্টারফেরন দ্বিতীয় প্রতিরক্ষা স্তরের উপাদান। লিম্ফোসাইট, অ্যান্টিবডি ও স্মৃতিকোষ তৃতীয় প্রতিরক্ষা স্তরের অংশ।"
+      },
+      {
+        id: 40,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "লসিকা কলা পেয়ার প্যাচ কোথায় অবস্থিত?",
+        options: { A: "পাকস্থলির প্রাচীরে", B: "অন্ত্রের প্রাচীরে", C: "ফুসফুসে", D: "রক্তনালিতে" },
+        answer: "B",
+        explanation: "ক্ষুদ্রান্ত্রের (বিশেষত ইলিয়ামের) মিউকোসা স্তরে অবস্থিত গুচ্ছবদ্ধ লসিকা কলাকে পেয়ার্স প্যাচ (Peyer's patches) বলে।"
+      },
+      {
+        id: 41,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "T লিম্ফোসাইটের কাজ-",
+        options: { A: "ইন্টারফেরন নিঃসরণ", B: "সাইটোকাইন নিঃসরণ", C: "হিস্টামিন নিঃসরণ", D: "সিরুমেন নিঃসরণ" },
+        answer: "B",
+        explanation: "হেল্পার T-লিম্ফোসাইট সাইটোকাইন (Cytokine) নিঃসরণ করে B-লিম্ফোসাইট ও অন্যান্য প্রতিরক্ষা কোষকে সক্রিয় করে।"
+      },
+      {
+        id: 42,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "নিচের কোনটি ত্বকের সংক্রমণ নয়?",
+        options: { A: "দাদ", B: "আঁচিল", C: "আর্থ্রাইটিস", D: "কচ্ছুরোগ" },
+        answer: "C",
+        explanation: "আর্থ্রাইটিস (Arthritis) হলো অস্থিসন্ধির প্রদাহ বা বাতরোগ; এটি ত্বকের সংক্রমণ নয়।"
+      },
+      {
+        id: 43,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "নিচের কোনটি মুখবিবরে ব্যাকটেরিয়া ধ্বংস করে?",
+        options: { A: "প্রোটিয়েজ", B: "লাইসোজাইম", C: "ইন্টারফেরন", D: "সাইটোকাইন" },
+        answer: "B",
+        explanation: "মুখবিবরে লালারসে বিদ্যমান লাইসোজাইম এনজাইম খাদ্যের সাথে আসা ব্যাকটেরিয়া ধ্বংস করে।"
+      },
+      {
+        id: 44,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "বিষভিত্তিক টিকা ব্যবহৃত হয় কোন রোগের বিরুদ্ধে?",
+        options: { A: "হাম", B: "রুবেলা", C: "ডিপথেরিয়া", D: "টাইফয়েড" },
+        answer: "C",
+        explanation: "ডিপথেরিয়া ও ধনুষ্টংকারের বিরুদ্ধে বিষভিত্তিক বা টক্সয়েড (Toxoid) টিকা ব্যবহৃত হয়।"
+      },
+      {
+        id: 45,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "মানুষের যক্ষ্মা রোগের জীবাণুর বিরুদ্ধে ব্যবহৃত হয় কোনটি?",
+        options: { A: "ডিপিটি টিকা", B: "বিসিজি টিকা", C: "OPV-I vaccine", D: "DT vaccine" },
+        answer: "B",
+        explanation: "যক্ষ্মা (Tuberculosis) রোগের জীবাণুর বিরুদ্ধে বিসিজি (BCG) টিকা প্রদান করা হয়।"
+      },
+      {
+        id: 46,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "নিষ্ক্রিয় টিকা ব্যবহৃত হয় কোন রোগের বিরুদ্ধে?",
+        options: { A: "পোলিও", B: "রুবেলা", C: "ডিপথেরিয়া", D: "টাইফয়েড" },
+        answer: "A",
+        explanation: "পোলিও রোগের বিরুদ্ধে মৃত বা নিষ্ক্রিয় ভাইরাসযুক্ত টিকা (IPV - Inactivated Polio Vaccine) ব্যবহৃত হয়।"
+      },
+      {
+        id: 47,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "ত্বকে বিদ্যমান কোন অ্যাসিড জীবাণু ধ্বংস করে?",
+        options: { A: "ল্যাকটিক অ্যাসিড", B: "হাইড্রোক্লোরিক অ্যাসিড", C: "হায়ালোরনিক অ্যাসিড", D: "অ্যাসিটিক অ্যাসিড" },
+        answer: "C",
+        explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (c) হায়ালোরনিক অ্যাসিড (ত্বকের নিচে অবস্থিত হায়ালোরনিক অ্যাসিড জীবাণুর বিস্তারে বাধা দেয়)।"
+      },
+      {
+        id: 48,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "লালায় বিদ্যমান কোন পদার্থ ব্যাকটেরিয়া ধ্বংস করে?",
+        options: { A: "লাইসোজাইম", B: "ফসফোলাইপেজ A", C: "টায়ালিন", D: "হিস্টামিন" },
+        answer: "A",
+        explanation: "লালাগ্রন্থি নিঃসৃত লালায় অবস্থিত লাইসোজাইম এনজাইম ব্যাকটেরিয়ার কোষপ্রাচীর গলিয়ে ধ্বংস করে।"
+      },
+      {
+        id: 49,
+        subject: "অনুশীলনীর MCQ (২১-৪৯)",
+        q: "সাইটোকাইন নিঃসৃত হয় কোন কোষ থেকে?",
+        options: { A: "B লিম্ফোসাইট", B: "T লিম্ফোসাইট", C: "N K কোষ", D: "অণুচক্রিকা" },
+        answer: "B",
+        explanation: "সক্রিয় T লিম্ফোসাইট (বিশেষ করে হেল্পার T কোষ) থেকে সাইটোকাইন নিঃসৃত হয়।"
+      }
+    ];
+
+    let userAnswers = {};
+    let confusedSet = new Set();
+    let isSubmitted = false;
+    let currentFilter = "ALL";
+    let wrongItemsList = [];
+    let confusedItemsList = [];
+    let lastScoreSummary = { correct: 0, wrong: 0, skipped: quizData.length, confused: 0, score: 0 };
+
+    function toBn(num) {
+      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return num.toString().replace(/\d/g, d => bn[d]);
+    }
+
+    function applyConfig() {
+      const totalBn = toBn(quizData.length);
+      document.getElementById("exam-heading").textContent = EXAM_CONFIG.title;
+      document.getElementById("print-heading").textContent = EXAM_CONFIG.title;
+      document.getElementById("exam-subtext").textContent = `পূর্ণমান: ${totalBn} | ${EXAM_CONFIG.subtitle}`;
+      document.getElementById("final-score-lbl").textContent = `চূড়ান্ত প্রাপ্ত নম্বর (${totalBn} এর মধ্যে)`;
+
+      const subjects = ["ALL", ...new Set(quizData.map(q => q.subject))];
+      const tabsWrap = document.getElementById("subject-tabs");
+      tabsWrap.innerHTML = subjects.map((subj, idx) => {
+        const label = subj === "ALL" ? `সব প্রশ্ন (${totalBn})` : subj;
+        return `<button class="tab-btn ${idx === 0 ? "active" : ""}" onclick="filterSubject('${subj.replace(/'/g, "\\'")}', this)">${label}</button>`;
+      }).join("");
+    }
+
+    function renderAll() {
+      const qContainer = document.getElementById("questions-container");
+      const omrGrid = document.getElementById("omr-grid");
+      qContainer.innerHTML = "";
+      omrGrid.innerHTML = "";
+
+      quizData.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `q-card-${item.id}`;
+        card.dataset.subject = item.subject;
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-badge">${item.subject}</span>
+            <div class="q-actions">
+              <button class="mini-btn" id="conf-btn-${item.id}" onclick="toggleConfusion(${item.id})">⚑ কনফিউশন</button>
+              <button class="mini-btn" id="skip-btn-${item.id}" onclick="clearAnswer(${item.id})" style="display:none;">↺ স্কিপ করুন</button>
+            </div>
+          </div>
+          <div class="q-title">${toBn(item.id)}. ${item.q}</div>
+          <div class="options-grid" id="opts-${item.id}">
+            ${["A", "B", "C", "D"].map(opt => `
+              <button class="opt-item" id="opt-${item.id}-${opt}" onclick="selectOption(${item.id}, '${opt}')">
+                <span class="opt-circle">${opt}</span>
+                <span>${item.options[opt]}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="exp-box" id="exp-${item.id}">
+            <span class="exp-status" id="exp-status-${item.id}"></span>
+            <div><strong>ব্যাখ্যা:</strong> ${item.explanation}</div>
+          </div>
+        `;
+        qContainer.appendChild(card);
+
+        const cell = document.createElement("button");
+        cell.className = "omr-cell";
+        cell.id = `omr-${item.id}`;
+        cell.textContent = toBn(item.id);
+        cell.onclick = () => scrollToQuestion(item.id);
+        omrGrid.appendChild(cell);
+      });
+
+      updateHeaderStats();
+    }
+
+    function selectOption(qId, opt) {
+      if (isSubmitted) return;
+      if (userAnswers[qId] === opt) { clearAnswer(qId); return; }
+
+      userAnswers[qId] = opt;
+      ["A", "B", "C", "D"].forEach(k => {
+        document.getElementById(`opt-${qId}-${k}`).classList.toggle("selected", k === opt);
+      });
+      document.getElementById(`skip-btn-${qId}`).style.display = "inline-flex";
+      document.getElementById(`omr-${qId}`).classList.add("answered");
+      updateHeaderStats();
+    }
+
+    function clearAnswer(qId) {
+      if (isSubmitted) return;
+      delete userAnswers[qId];
+      ["A", "B", "C", "D"].forEach(k => {
+        document.getElementById(`opt-${qId}-${k}`).classList.remove("selected");
+      });
+      document.getElementById(`skip-btn-${qId}`).style.display = "none";
+      document.getElementById(`omr-${qId}`).classList.remove("answered");
+      updateHeaderStats();
+    }
+
+    function toggleConfusion(qId) {
+      const card = document.getElementById(`q-card-${qId}`);
+      const btn = document.getElementById(`conf-btn-${qId}`);
+      const omrCell = document.getElementById(`omr-${qId}`);
+
+      if (confusedSet.has(qId)) {
+        confusedSet.delete(qId);
+        card.classList.remove("is-confused");
+        btn.classList.remove("confused-active");
+        omrCell.classList.remove("confused");
+      } else {
+        confusedSet.add(qId);
+        card.classList.add("is-confused");
+        btn.classList.add("confused-active");
+        omrCell.classList.add("confused");
+      }
+      updateHeaderStats();
+      if (isSubmitted) buildReviewLists();
+    }
+
+    function updateHeaderStats() {
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById("stat-answered").textContent = `উত্তরিত: ${toBn(answeredCount)}/${toBn(quizData.length)}`;
+      document.getElementById("stat-confused").textContent = `কনফিউশন: ${toBn(confusedSet.size)}`;
+    }
+
+    function scrollToQuestion(qId) {
+      const targetCard = document.getElementById(`q-card-${qId}`);
+      if (targetCard.style.display === "none") {
+        filterSubject("ALL", document.querySelector("#subject-tabs .tab-btn"));
+      }
+      targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("omr-panel").classList.remove("open");
+    }
+
+    function filterSubject(subject, btnEl) {
+      currentFilter = subject;
+      document.querySelectorAll("#subject-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      quizData.forEach(item => {
+        const card = document.getElementById(`q-card-${item.id}`);
+        card.style.display = (subject === "ALL" || item.subject === subject) ? "block" : "none";
+      });
+    }
+
+    function calculateCurrentStats() {
+      let correct = 0, wrong = 0, skipped = 0;
+      quizData.forEach(item => {
+        const chosen = userAnswers[item.id];
+        if (!chosen) skipped++;
+        else if (chosen === item.answer) correct++;
+        else wrong++;
+      });
+      const score = (correct * EXAM_CONFIG.positiveMark) - (wrong * EXAM_CONFIG.negativeMark);
+      return { correct, wrong, skipped, confused: confusedSet.size, score };
+    }
+
+    function submitExam() {
+      if (isSubmitted) return;
+      const answeredCount = Object.keys(userAnswers).length;
+      const skippedCount = quizData.length - answeredCount;
+      const ok = confirm(`আপনি ${toBn(answeredCount)}টি প্রশ্নের উত্তর দিয়েছেন এবং ${toBn(skippedCount)}টি স্কিপ করেছেন।\nপরীক্ষা সাবমিট করতে চান?`);
+      if (!ok) return;
+
+      isSubmitted = true;
+      document.getElementById("submit-btn").style.display = "none";
+
+      let correctCount = 0, wrongCount = 0;
+
+      quizData.forEach(item => {
+        const chosen = userAnswers[item.id];
+        const card = document.getElementById(`q-card-${item.id}`);
+        const omrCell = document.getElementById(`omr-${item.id}`);
+        const expBox = document.getElementById(`exp-${item.id}`);
+        const expStatus = document.getElementById(`exp-status-${item.id}`);
+        const skipBtn = document.getElementById(`skip-btn-${item.id}`);
+        if (skipBtn) skipBtn.style.display = "none";
+
+        ["A", "B", "C", "D"].forEach(k => {
+          const optBtn = document.getElementById(`opt-${item.id}-${k}`);
+          optBtn.disabled = true;
+          optBtn.classList.remove("selected");
+          if (k === item.answer) optBtn.classList.add("correct-ans");
+        });
+
+        omrCell.classList.remove("answered");
+
+        if (!chosen) {
+          omrCell.classList.add("res-skipped");
+          expStatus.style.color = "#94a3b8";
+          expStatus.textContent = `• স্কিপ করা হয়েছে | সঠিক উত্তর: (${item.answer}) ${item.options[item.answer]}`;
+        } else if (chosen === item.answer) {
+          correctCount++;
+          card.classList.add("submitted-correct");
+          omrCell.classList.add("res-correct");
+          expStatus.style.color = "var(--correct)";
+          expStatus.textContent = `✔ সঠিক উত্তর! (+${EXAM_CONFIG.positiveMark.toFixed(2)})`;
+        } else {
+          wrongCount++;
+          card.classList.add("submitted-wrong");
+          omrCell.classList.add("res-wrong");
+          document.getElementById(`opt-${item.id}-${chosen}`).classList.add("wrong-ans");
+          expStatus.style.color = "var(--wrong)";
+          expStatus.textContent = `✘ ভুল উত্তর (-${EXAM_CONFIG.negativeMark.toFixed(2)}) | আপনার উত্তর: (${chosen}) | সঠিক উত্তর: (${item.answer}) ${item.options[item.answer]}`;
+        }
+
+        expBox.classList.add("show");
+      });
+
+      const rawScore = (correctCount * EXAM_CONFIG.positiveMark) - (wrongCount * EXAM_CONFIG.negativeMark);
+      lastScoreSummary = { correct: correctCount, wrong: wrongCount, skipped: skippedCount, confused: confusedSet.size, score: rawScore };
+
+      document.getElementById("final-score").textContent = rawScore.toFixed(2);
+      document.getElementById("res-correct").textContent = toBn(correctCount);
+      document.getElementById("res-wrong").textContent = toBn(wrongCount);
+      document.getElementById("res-skipped").textContent = toBn(skippedCount);
+      document.getElementById("res-confused").textContent = toBn(confusedSet.size);
+
+      document.getElementById("omr-legend").innerHTML = `
+        <span class="leg-item"><i class="dot" style="background: var(--correct);"></i> সঠিক</span>
+        <span class="leg-item"><i class="dot" style="background: var(--wrong);"></i> ভুল</span>
+        <span class="leg-item"><i class="dot" style="background: #475569;"></i> স্কিপ</span>
+        <span class="leg-item"><i class="dot" style="background: var(--confusion); border-radius:50%;"></i> কনফিউশন</span>
+      `;
+
+      buildReviewLists();
+      document.getElementById("result-dashboard").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildReviewLists() {
+      wrongItemsList = [];
+      confusedItemsList = [];
+
+      quizData.forEach(item => {
+        const chosen = userAnswers[item.id];
+        if (chosen && chosen !== item.answer) wrongItemsList.push({ ...item, chosen });
+        if (confusedSet.has(item.id)) confusedItemsList.push({ ...item, chosen });
+      });
+
+      document.getElementById("cnt-wrong").textContent = toBn(wrongItemsList.length);
+      document.getElementById("cnt-conf").textContent = toBn(confusedItemsList.length);
+      document.getElementById("res-confused").textContent = toBn(confusedItemsList.length);
+      switchReviewTab("wrong");
+    }
+
+    function switchReviewTab(type) {
+      document.getElementById("rev-tab-wrong").classList.toggle("active", type === "wrong");
+      document.getElementById("rev-tab-conf").classList.toggle("active", type === "conf");
+
+      const listDiv = document.getElementById("review-list");
+      const data = type === "wrong" ? wrongItemsList : confusedItemsList;
+
+      if (data.length === 0) {
+        listDiv.innerHTML = `<p style="color: var(--text-muted); padding: 10px 0;">
+          ${type === "wrong" ? "কোনো ভুল উত্তর নেই!" : "কোনো প্রশ্ন কনফিউশন হিসেবে মার্ক করা হয়নি।"}
+        </p>`;
+        return;
+      }
+
+      listDiv.innerHTML = data.map(item => {
+        const isWrong = item.chosen && item.chosen !== item.answer;
+        const userStatusText = !item.chosen
+          ? `<span style="color:#94a3b8;">স্কিপ করা হয়েছে</span>`
+          : isWrong
+            ? `<span style="color:var(--wrong); font-weight:700;">(${item.chosen}) ${item.options[item.chosen]} ✘</span>`
+            : `<span style="color:var(--correct); font-weight:700;">(${item.chosen}) ${item.options[item.chosen]} ✔</span>`;
+
+        return `
+          <div class="review-card ${!isWrong ? "conf-only" : ""}">
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px;">
+              <strong>${toBn(item.id)}. [${item.subject}] ${item.q}</strong>
+              <button class="mini-btn" onclick="scrollToQuestion(${item.id})">প্রশ্নে যান ↗</button>
+            </div>
+            <div style="font-size:0.92rem; margin-bottom:4px;">
+              আপনার উত্তর: ${userStatusText}  | 
+              সঠিক উত্তর: <span style="color:var(--correct); font-weight:700;">(${item.answer}) ${item.options[item.answer]}</span>
+            </div>
+            <div style="font-size:0.9rem; color:#cbd5e1;"><strong>ব্যাখ্যা:</strong> ${item.explanation}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetExam() {
+      userAnswers = {};
+      confusedSet.clear();
+      isSubmitted = false;
+      lastScoreSummary = { correct: 0, wrong: 0, skipped: quizData.length, confused: 0, score: 0 };
+      document.getElementById("submit-btn").style.display = "inline-block";
+      document.getElementById("result-dashboard").style.display = "none";
+      document.getElementById("omr-legend").innerHTML = `
+        <span class="leg-item"><i class="dot" style="background: var(--primary);"></i> উত্তরিত</span>
+        <span class="leg-item"><i class="dot" style="background: var(--bg-elevated); border:1px solid #64748b;"></i> স্কিপ</span>
+        <span class="leg-item"><i class="dot" style="background: var(--confusion); border-radius:50%;"></i> কনফিউশন</span>
+      `;
+      applyConfig();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleOMR() {
+      document.getElementById("omr-panel").classList.toggle("open");
+    }
+
+    function downloadFullPDF() {
+      const printContent = document.getElementById("print-content");
+      const stats = isSubmitted ? lastScoreSummary : calculateCurrentStats();
+      const totalBn = toBn(quizData.length);
+
+      const wrongs = [];
+      const confused = [];
+
+      quizData.forEach(item => {
+        const chosen = userAnswers[item.id];
+        const isConf = confusedSet.has(item.id);
+        if (chosen && chosen !== item.answer) wrongs.push({ ...item, chosen, isConf });
+        if (isConf) confused.push({ ...item, chosen });
+      });
+
+      let html = `
+        <div class="print-summary-box">
+          <div style="font-weight:700; font-size:11.5pt;">
+            পরীক্ষার সারসংক্ষেপ ${!isSubmitted ? "(সাবমিট ছাড়া বর্তমান অবস্থা)" : ""} — নেগেটিভ মার্কিং: প্রতি ভুল উত্তরে -${EXAM_CONFIG.negativeMark.toFixed(2)}
+          </div>
+          <div class="print-summary-grid">
+            <div class="print-stat"><strong>${stats.score.toFixed(2)} / ${totalBn}</strong><div>প্রাপ্ত মার্কস</div></div>
+            <div class="print-stat"><strong style="color:#15803d;">${toBn(stats.correct)}</strong><div>সঠিক (+${EXAM_CONFIG.positiveMark})</div></div>
+            <div class="print-stat"><strong style="color:#b91c1c;">${toBn(stats.wrong)}</strong><div>ভুল (-${EXAM_CONFIG.negativeMark})</div></div>
+            <div class="print-stat"><strong>${toBn(stats.skipped)}</strong><div>স্কিপ</div></div>
+            <div class="print-stat"><strong style="color:#b45309;">${toBn(stats.confused)}</strong><div>কনফিউশন</div></div>
+          </div>
+        </div>
+
+        <div class="print-section-title">১. ভুল উত্তরগুলোর তালিকা (${toBn(wrongs.length)}টি)</div>
+        ${wrongs.length === 0
+          ? `<p style="margin-bottom:10px; font-size:10pt;">কোনো ভুল উত্তর নেই।</p>`
+          : wrongs.map(w => `
+            <div class="print-item">
+              <div class="print-q">${toBn(w.id)}. [${w.subject}] ${w.q} ${w.isConf ? `<span class="print-conf-tag">[⚑ কনফিউশন]</span>` : ""}</div>
+              <div style="font-size:10pt;">
+                <span class="print-user-wrong">আপনার উত্তর: (${w.chosen}) ${w.options[w.chosen]}</span>  | 
+                <span class="print-ans">সঠিক উত্তর: (${w.answer}) ${w.options[w.answer]}</span>
+              </div>
+              <div class="print-exp"><strong>ব্যাখ্যা:</strong> ${w.explanation}</div>
+            </div>
+          `).join("")}
+
+        <div class="print-section-title">২. কনফিউশন মার্ক করা প্রশ্নগুলোর তালিকা (${toBn(confused.length)}টি)</div>
+        ${confused.length === 0
+          ? `<p style="margin-bottom:10px; font-size:10pt;">কোনো প্রশ্ন কনফিউশন হিসেবে মার্ক করা হয়নি।</p>`
+          : confused.map(c => {
+            const userAnsText = c.chosen ? `(${c.chosen}) ${c.options[c.chosen]}` : "স্কিপ করা হয়েছে";
+            return `
+              <div class="print-item">
+                <div class="print-q">${toBn(c.id)}. [${c.subject}] ${c.q}</div>
+                <div style="font-size:10pt;">
+                  <strong>আপনার উত্তর:</strong> ${userAnsText}  | 
+                  <span class="print-ans">সঠিক উত্তর: (${c.answer}) ${c.options[c.answer]}</span>
+                </div>
+                <div class="print-exp"><strong>ব্যাখ্যা:</strong> ${c.explanation}</div>
+              </div>
+            `;
+          }).join("")}
+
+        <div class="print-section-title">৩. সম্পূর্ণ প্রশ্নপত্র, উত্তর ও ব্যাখ্যা (১–${totalBn})</div>
+        ${quizData.map(item => {
+          const chosen = userAnswers[item.id];
+          const isConf = confusedSet.has(item.id);
+          const statusLabel = !chosen ? `স্কিপ` : chosen === item.answer ? `সঠিক (${chosen})` : `ভুল (${chosen})`;
+
+          return `
+            <div class="print-item">
+              <div class="print-q">${toBn(item.id)}. [${item.subject}] ${item.q} ${isConf ? `<span class="print-conf-tag">[⚑ কনফিউশন]</span>` : ""}</div>
+              <div class="print-opts">
+                <div>(A) ${item.options.A}</div>
+                <div>(B) ${item.options.B}</div>
+                <div>(C) ${item.options.C}</div>
+                <div>(D) ${item.options.D}</div>
+              </div>
+              <div style="font-size:10pt;">
+                <span class="print-ans">সঠিক উত্তর: (${item.answer}) ${item.options[item.answer]}</span>  | 
+                <strong>আপনার অবস্থা:</strong> ${statusLabel}
+              </div>
+              <div class="print-exp"><strong>ব্যাখ্যা:</strong> ${item.explanation}</div>
+            </div>
+          `;
+        }).join("")}
+      `;
+
+      printContent.innerHTML = html;
+      window.print();
+    }
+
+    applyConfig();
+    renderAll();
+  </script>
+</body>
+</html>
