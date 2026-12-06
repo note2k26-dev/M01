@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মেডিকেল ও ডেন্টাল ভর্তি প্রস্তুতি — মডেল টেস্ট ২১</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #1e293b;
+      --bg-hover: #26354d;
+      --border: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --primary-glow: rgba(20, 184, 166, 0.18);
+      --correct: #22c55e;
+      --correct-bg: rgba(34, 197, 94, 0.14);
+      --wrong: #ef4444;
+      --wrong-bg: rgba(239, 68, 68, 0.14);
+      --confusion: #f59e0b;
+      --confusion-bg: rgba(245, 158, 11, 0.15);
+      --pdf-btn: #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .top-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .top-bar-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .brand span { font-size: 0.85rem; color: var(--text-muted); }
+
+    .top-stats { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.92rem; }
+    .pill {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px; font-weight: 600;
+    }
+    .pill.conf { border-color: rgba(245, 158, 11, 0.45); color: var(--confusion); }
+
+    .btn {
+      padding: 9px 18px; border: none; border-radius: 9px;
+      font-family: inherit; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-submit { background: var(--primary); color: #042f2e; }
+    .btn-submit:hover { background: #2dd4bf; }
+    .btn-pdf { background: var(--pdf-btn); color: #fff; }
+    .btn-pdf:hover { background: #2563eb; }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--bg-hover); }
+
+    .layout {
+      max-width: 1280px; margin: 20px auto; padding: 0 16px 60px;
+      display: grid; grid-template-columns: 1fr 310px; gap: 22px; align-items: start;
+    }
+
+    .subject-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary-glow); border-color: var(--primary); color: var(--primary);
+    }
+
+    .q-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 16px; scroll-margin-top: 85px; transition: border-color 0.2s ease;
+    }
+    .q-card.is-confused { border-color: var(--confusion); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25); }
+    .q-card.submitted-correct { border-color: var(--correct); }
+    .q-card.submitted-wrong { border-color: var(--wrong); }
+
+    .q-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .q-badge {
+      font-size: 0.8rem; font-weight: 600; padding: 2px 10px; border-radius: 999px;
+      background: var(--bg-elevated); color: var(--primary); border: 1px solid rgba(20, 184, 166, 0.3);
+    }
+    .q-actions { display: flex; gap: 8px; align-items: center; }
+    .mini-btn {
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 4px 10px; border-radius: 7px; font-family: inherit; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .mini-btn:hover { color: var(--text-main); border-color: #64748b; }
+    .mini-btn.confused-active { background: var(--confusion-bg); border-color: var(--confusion); color: var(--confusion); }
+
+    .q-title { font-size: 1.12rem; font-weight: 600; margin-bottom: 14px; color: var(--text-main); }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt-item {
+      display: flex; align-items: center; gap: 10px; background: var(--bg-elevated);
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 14px;
+      cursor: pointer; font-family: inherit; font-size: 0.98rem; color: var(--text-main); text-align: left;
+      transition: all 0.15s ease;
+    }
+    .opt-item:hover:not(:disabled) { background: var(--bg-hover); border-color: #64748b; }
+    .opt-item:disabled { cursor: default; }
+
+    .opt-circle {
+      width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #64748b;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; flex-shrink: 0;
+    }
+    .opt-item.selected { background: var(--primary-glow); border-color: var(--primary); }
+    .opt-item.selected .opt-circle { background: var(--primary); border-color: var(--primary); color: #042f2e; }
+    .opt-item.correct-ans { background: var(--correct-bg); border-color: var(--correct); color: #bbf7d0; }
+    .opt-item.correct-ans .opt-circle { background: var(--correct); border-color: var(--correct); color: #052e16; }
+    .opt-item.wrong-ans { background: var(--wrong-bg); border-color: var(--wrong); color: #fecaca; }
+    .opt-item.wrong-ans .opt-circle { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+
+    .exp-box {
+      margin-top: 14px; padding: 12px 15px; border-radius: 9px;
+      background: rgba(15, 23, 42, 0.75); border-left: 4px solid var(--primary);
+      font-size: 0.94rem; color: #cbd5e1; display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-status { font-weight: 700; margin-bottom: 4px; display: block; }
+
+    .omr-panel {
+      position: sticky; top: 76px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; max-height: calc(100vh - 94px);
+      display: flex; flex-direction: column;
+    }
+    .omr-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .omr-legend {
+      display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: var(--text-muted);
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .leg-item { display: flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    .omr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; overflow-y: auto; padding-right: 4px; }
+    .omr-cell {
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted);
+      border-radius: 7px; padding: 6px 2px; font-family: inherit; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; position: relative; text-align: center; transition: all 0.12s ease;
+    }
+    .omr-cell:hover { border-color: var(--primary); color: var(--text-main); }
+    .omr-cell.answered { background: var(--primary-glow); border-color: var(--primary); color: var(--primary); }
+    .omr-cell.confused::after {
+      content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--confusion);
+    }
+    .omr-cell.res-correct { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+    .omr-cell.res-wrong { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); }
+    .omr-cell.res-skipped { background: var(--bg-elevated); border-color: #475569; color: #64748b; }
+
+    #result-dashboard {
+      display: none; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 24px;
+    }
+    .score-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .final-mark-box {
+      background: var(--bg-elevated); border: 2px solid var(--primary);
+      border-radius: 14px; padding: 16px 24px; text-align: center;
+    }
+    .final-mark-box .num { font-size: 2.2rem; font-weight: 700; color: var(--primary); line-height: 1.1; }
+    .final-mark-box .lbl { font-size: 0.88rem; color: var(--text-muted); }
+
+    .breakdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; min-width: 280px; }
+    .b-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .b-card strong { display: block; font-size: 1.35rem; }
+    .b-card span { font-size: 0.84rem; color: var(--text-muted); }
+
+    .review-tabs { display: flex; gap: 10px; margin: 20px 0 14px; flex-wrap: wrap; }
+    .review-card { background: var(--bg-elevated); border-left: 4px solid var(--wrong); border-radius: 10px; padding: 15px; margin-bottom: 12px; }
+    .review-card.conf-only { border-left-color: var(--confusion); }
+
+    .mobile-omr-btn { display: none; }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
+      .mobile-omr-btn { display: inline-block; }
+      .omr-panel {
+        position: fixed; bottom: 0; left: 0; right: 0; top: auto; max-height: 62vh;
+        z-index: 200; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,0.6);
+        transform: translateY(105%); transition: transform 0.25s ease;
+      }
+      .omr-panel.open { transform: translateY(0); }
+    }
+
+    #print-sheet { display: none; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      .no-print { display: none !important; }
+      #print-sheet { display: block !important; }
+      .print-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px; }
+      .print-summary-box { border: 1.5px solid #0f172a; background: #f8fafc; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; page-break-inside: avoid; }
+      .print-summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; text-align: center; }
+      .print-stat { border: 1px solid #cbd5e1; background: #fff; padding: 6px; border-radius: 6px; }
+      .print-section-title { font-size: 12pt; font-weight: 700; margin: 16px 0 10px; padding: 5px 10px; border-left: 4px solid #0f172a; background: #f1f5f9; page-break-after: avoid; }
+      .print-item { margin-bottom: 11px; padding-bottom: 8px; border-bottom: 1px dashed #94a3b8; page-break-inside: avoid; }
+      .print-q { font-weight: 700; margin-bottom: 3px; }
+      .print-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin-bottom: 4px; font-size: 10pt; }
+      .print-ans { font-weight: 700; color: #0f766e; }
+      .print-user-wrong { font-weight: 700; color: #b91c1c; }
+      .print-conf-tag { font-weight: 700; color: #b45309; }
+      .print-exp { color: #1e293b; font-size: 9.6pt; margin-top: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <h1 id="exam-heading">মেডিকেল ও ডেন্টাল ভর্তি প্রস্তুতি — মডেল টেস্ট ২১</h1>
+        <span id="exam-subtext">পূর্ণমান: ১০০ | প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে</span>
+      </div>
+      <div class="top-stats">
+        <span class="pill" id="stat-answered">উত্তরিত: ০/১০০</span>
+        <span class="pill conf" id="stat-confused">কনফিউশন: ০</span>
+        <button class="btn btn-secondary mobile-omr-btn" onclick="toggleOMR()">OMR শিট</button>
+        <button class="btn btn-submit" id="submit-btn" onclick="submitExam()">পরীক্ষা সাবমিট করুন</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout no-print">
+    <main>
+      <section id="result-dashboard">
+        <div class="score-banner">
+          <div class="final-mark-box">
+            <div class="num" id="final-score">0.00</div>
+            <div class="lbl" id="final-score-lbl">চূড়ান্ত প্রাপ্ত নম্বর (১০০ এর মধ্যে)</div>
+          </div>
+          <div class="breakdown-grid">
+            <div class="b-card"><strong style="color: var(--correct);" id="res-correct">০</strong><span>সঠিক (+১)</span></div>
+            <div class="b-card"><strong style="color: var(--wrong);" id="res-wrong">০</strong><span>ভুল (-০.২৫)</span></div>
+            <div class="b-card"><strong style="color: #94a3b8;" id="res-skipped">০</strong><span>স্কিপ (০)</span></div>
+            <div class="b-card"><strong style="color: var(--confusion);" id="res-confused">০</strong><span>কনফিউশন মার্ক</span></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
+          <button class="btn btn-pdf" onclick="downloadFullPDF()">মার্কস, ভুল, কনফিউশন ও সম্পূর্ণ সলভসহ PDF ডাউনলোড</button>
+          <button class="btn btn-secondary" onclick="resetExam()">আবার পরীক্ষা দিন</button>
+        </div>
+
+        <div class="review-tabs">
+          <button class="tab-btn active" id="rev-tab-wrong" onclick="switchReviewTab('wrong')">সব ভুল উত্তর (<span id="cnt-wrong">0</span>)</button>
+          <button class="tab-btn" id="rev-tab-conf" onclick="switchReviewTab('conf')">কনফিউশন মার্ক করা প্রশ্ন (<span id="cnt-conf">0</span>)</button>
+        </div>
+        <div id="review-list"></div>
+      </section>
+
+      <div class="subject-tabs" id="subject-tabs"></div>
+      <div id="questions-container"></div>
+    </main>
+
+    <aside class="omr-panel" id="omr-panel">
+      <div class="omr-title">
+        <span>OMR নেভিগেটর</span>
+        <button class="mini-btn mobile-omr-btn" onclick="toggleOMR()">বন্ধ করুন ✕</button>
+      </div>
+      <div class="omr-legend" id="omr-legend">
+        <span class="leg-item"><i class="dot" style="background: var(--primary);"></i> উত্তরিত</span>
+        <span class="leg-item"><i class="dot" style="background: var(--bg-elevated); border:1px solid #64748b;"></i> স্কিপ</span>
+        <span class="leg-item"><i class="dot" style="background: var(--confusion); border-radius:50%;"></i> কনফিউশন</span>
+      </div>
+      <div class="omr-grid" id="omr-grid"></div>
+    </aside>
+  </div>
+
+  <div id="print-sheet">
+    <div class="print-header">
+      <h2 id="print-heading">মেডিকেল ও ডেন্টাল ভর্তি প্রস্তুতি — মডেল টেস্ট ২১</h2>
+      <p>ফলাফল, ভুল উত্তর, কনফিউশন তালিকা ও সম্পূর্ণ সমাধান (১–১০০)</p>
+    </div>
+    <div id="print-content"></div>
+  </div>
+
+  <script>
+    const EXAM_CONFIG = {
+      title: "মেডিকেল ও ডেন্টাল ভর্তি প্রস্তুতি — মডেল টেস্ট ২১",
+      subtitle: "প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে",
+      negativeMark: 0.25,
+      positiveMark: 1.0
+    };
+
+    const quizData = [
+      // জীববিজ্ঞান (১–৩০)
+      { id: 1, subject: "জীববিজ্ঞান", q: "আদি কোষের DNA-র আকার—", options: { A: "সূত্রাকার", B: "বৃত্তাকার", C: "সর্পিলাকার", D: "কোনোটিই নয়" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) বৃত্তাকার। প্রোক্যারিওটিক কোষের নিউক্লিয়য়েডে সাধারণত দ্বিসূত্রক বৃত্তাকার DNA থাকে।" },
+      { id: 2, subject: "জীববিজ্ঞান", q: "প্রতিলিপির মাধ্যমে সৃষ্টি হয়—", options: { A: "rRNA", B: "gRNA", C: "mRNA", D: "DNA" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) DNA। DNA থেকে নতুন DNA তৈরির প্রক্রিয়াকে রেপ্লিকেশন বা প্রতিলিপন বলে।" },
+      { id: 3, subject: "জীববিজ্ঞান", q: "দেহের বিভিন্ন অংশে টিউমার ছড়িয়ে পড়াকে কি বলে?", options: { A: "Oncogenesis", B: "Necrosis", C: "Metastasis", D: "Apoptosis" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) Metastasis। ক্যান্সার কোষ বা টিউমার মূল স্থান থেকে রক্ত বা লসিকার মাধ্যমে দেহের দূরবর্তী অঙ্গে ছড়িয়ে পড়াকে মেটাস্ট্যাসিস বলে।" },
+      { id: 4, subject: "জীববিজ্ঞান", q: "যে তাপমাত্রায় এনজাইমের কার্যকারিতা নষ্ট হয়ে যায়?", options: { A: "50 - 60°C", B: "65 - 75 °C", C: "80 - 90°C", D: "95 - 100°C" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) 50 - 60°C। সাধারণত উচ্চ তাপমাত্রায় এনজাইমের প্রোটিন গঠন বিকৃত হয়ে কার্যকারিতা নষ্ট হয়।" },
+      { id: 5, subject: "জীববিজ্ঞান", q: "নিচের কোনটিতে সর্বোচ্চ পরিমাণে কোলেস্টেরল পাওয়া যায়?", options: { A: "চুষি আলু", B: "সায়ানোব্যাকটেরিয়া", C: "ওলকচু", D: "মুখিকচু" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) (প্রশ্নের বিকল্প অনুযায়ী নির্ধারিত উত্তরপত্রের কী A)।" },
+      { id: 6, subject: "জীববিজ্ঞান", q: "কোন ব্যাকটেরিয়ার একটিমাত্র ফ্ল্যাজেলা থাকে?", options: { A: "Spirillum minus", B: "Vibrio cholerae", C: "Pseudomonas fluorescens", D: "Bacillus subtilis" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) Vibrio cholerae। কমা আকৃতির এই ব্যাকটেরিয়ার এক প্রান্তে একটিমাত্র পোলার ফ্ল্যাজেলাম থাকে (মনোট্রিকাস)।" },
+      { id: 7, subject: "জীববিজ্ঞান", q: "অ্যামাটক্সিন (Amatoxin) পাওয়া যায় -", options: { A: "ধুতরা", B: "সাপে", C: "ছত্রাকে", D: "ব্যাকটেরিয়াতে" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) ছত্রাকে। Amanita প্রজাতির বিষাক্ত ছত্রাকে অ্যামাটক্সিন নামক টক্সিন পাওয়া যায়।" },
+      { id: 8, subject: "জীববিজ্ঞান", q: "জলজ টেরিডোফাইট কোনটি?", options: { A: "Selaginella", B: "Lycopodium", C: "Azolla", D: "Pteris" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) Azolla। অ্যাজোলা একটি ক্ষুদ্র ভাসমান জলজ ফার্ন বা টেরিডোফাইট।" },
+      { id: 9, subject: "জীববিজ্ঞান", q: "কলা কোন প্রকারের যৌগিক ফল?", options: { A: "সাইজোকার্প", B: "লিগিউম", C: "বেরি", D: "ক্যাপসুল" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) বেরি। উদ্ভিদবিজ্ঞানে কলাকে সাধারণত বেরি জাতীয় ফল হিসেবে শ্রেণিবদ্ধ করা হয়।" },
+      { id: 10, subject: "জীববিজ্ঞান", q: "নিচের কোনটি একবীজপত্রী উদ্ভিদ?", options: { A: "আম", B: "লিচু", C: "বাঁশ", D: "কুল" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) বাঁশ। বাঁশ Poaceae (ঘাস) গোত্রভুক্ত একটি একবীজপত্রী উদ্ভিদ।" },
+      { id: 11, subject: "জীববিজ্ঞান", q: "উদ্ভিদের গৌণ বৃদ্ধিতে সহায়তা করে কোনটি?", options: { A: "জাইলেম", B: "ফ্লোয়েম", C: "ক্যাম্বিয়াম", D: "গৌণব্লা" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) ক্যাম্বিয়াম। ভাস্কুলার ও কর্ক ক্যাম্বিয়ামের বিভাজনের ফলে উদ্ভিদের কাণ্ড ও মূলের বেধ বা গৌণ বৃদ্ধি ঘটে।" },
+      { id: 12, subject: "জীববিজ্ঞান", q: "কোনটিকে জৈব মুদ্রা বলা হয়?", options: { A: "FAD", B: "NAD", C: "ATP", D: "AMP" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) ATP। Adenosine Triphosphate (ATP) কোষের শক্তি সঞ্চয় ও স্থানান্তরের মাধ্যম বলে একে জৈব মুদ্রা (Biological coin) বলা হয়।" },
+      { id: 13, subject: "জীববিজ্ঞান", q: "নিষেকের ফলে এঞ্জাইন রূপান্তরিত হয়ে গঠিত হয়-", options: { A: "ফলত্বক", B: "টেস্টা", C: "হাইলাম", D: "টেগমেন" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) টেস্টা। নিষেকের পর ডিম্বকের বহিঃত্বক রূপান্তরিত হয়ে বীজত্বকের বহিরাবরণ বা টেস্টা গঠন করে।" },
+      { id: 14, subject: "জীববিজ্ঞান", q: "E. coli কোষে সর্বপ্রথম প্লাজমিড আবিষ্কৃত হয় যে বছর-", options: { A: "1945", B: "1952", C: "1971", D: "1990" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) 1952। ১৯৫২ সালে Joshua Lederberg 'প্লাজমিড' শব্দটি ব্যবহার করেন এবং ব্যাকটেরিয়ায় এর অস্তিত্বের ধারণা প্রতিষ্ঠিত হয়।" },
+      { id: 15, subject: "জীববিজ্ঞান", q: "ইন্টারফেরন কি?", options: { A: "গ্লাইকোপ্রোটিন", B: "লিপোপ্রোটিন", C: "পলিস্যাকারাইড", D: "প্লাজমা প্রোটিন" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) গ্লাইকোপ্রোটিন। ইন্টারফেরন হলো ভাইরাস আক্রান্ত কোষ থেকে নিঃসৃত এক ধরনের গ্লাইকোপ্রোটিন।" },
+      { id: 16, subject: "জীববিজ্ঞান", q: "বাংলাদেশ কোন প্রাণিভৌগোলিক অঞ্চলে অবস্থিত?", options: { A: "Palaearctic Region", B: "Nearctic Region", C: "Oriental Region", D: "Neotropical Region" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) Oriental Region। ভৌগোলিক ও প্রাণিভৌগোলিক শ্রেণিবিন্যাস অনুযায়ী বাংলাদেশ ওরিয়েন্টাল (Oriental) অঞ্চলের অন্তর্ভুক্ত।" },
+      { id: 17, subject: "জীববিজ্ঞান", q: "নিচের কোন বিজ্ঞানী সর্বপ্রথম ট্যাক্সোনমি শব্দটি ব্যবহার করেন?", options: { A: "Carolus Linnaeus", B: "Augustin P. de Candolle", C: "E.P. Odum", D: "E. N. Mayr" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) Augustin P. de Candolle। ১৮১৩ সালে তিনি উদ্ভিদ শ্রেণিবিন্যাস প্রসঙ্গে 'Taxonomy' শব্দটি ব্যবহার করেন।" },
+      { id: 18, subject: "জীববিজ্ঞান", q: "নিচের কোন প্রাণীটি Insecta শ্রেণির অন্তর্গত?", options: { A: "মাকড়সা", B: "চিংড়ি", C: "উকুন", D: "জোঁক" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) উকুন। উকুন (Pediculus) আর্থ্রোপোডা পর্বের Insecta শ্রেণির অন্তর্ভুক্ত কীট।" },
+      { id: 19, subject: "জীববিজ্ঞান", q: "ঘাসফড়িং-এর দেহের উভয় পার্শ্বে মোট কয়টি স্পাইরাকল থাকে?", options: { A: "১০টি", B: "২০টি", C: "৩০টি", D: "৪০টি" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) ২০টি। ঘাসফড়িংয়ের দেহের উভয় পাশে ১০টি করে মোট ২০টি শ্বাসরন্ধ্র বা স্পাইরাকল থাকে।" },
+      { id: 20, subject: "জীববিজ্ঞান", q: "কোনটি হাইড্রার প্রজননের পদ্ধতি নয়?", options: { A: "মুকুলোদগম", B: "বিভাজন", C: "স্পোরুলেশন", D: "যৌন জনন" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) স্পোরুলেশন। হাইড্রায় মুকুলোদগম, বিভাজন (অযৌন) ও যৌন জনন দেখা যায়; স্পোরুলেশন হয় না।" },
+      { id: 21, subject: "জীববিজ্ঞান", q: "মানবদেহে মালে পরিপাকে কোন এনজাইমটি সক্রিয় ভূমিকা পালন করে?", options: { A: "কাইমোট্রিপসিন", B: "লাইপেজ", C: "সুক্রেজ", D: "টায়ালিন" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) কাইমোট্রিপসিন। প্রোটিন পরিপাককারী এনজাইমগুলোর মধ্যে কাইমোট্রিপসিন একটি গুরুত্বপূর্ণ এনজাইম।" },
+      { id: 22, subject: "জীববিজ্ঞান", q: "\"অ্যাম্পুলা অব ভ্যাটার\" কোথায় পাওয়া যায়?", options: { A: "যকৃৎ", B: "লালাগ্রন্থি", C: "অগ্নাশয়", D: "গ্যাস্ট্রিক গ্রন্থি" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) অগ্নাশয়। অগ্নাশয় নালি ও পিত্তনালির মিলনস্থলে ডিওডেনামের প্রাচীরে হেপাটোপ্যানক্রিয়াটিক অ্যাম্পুলা বা অ্যাম্পুলা অব ভ্যাটার অবস্থিত।" },
+      { id: 23, subject: "জীববিজ্ঞান", q: "হৃৎপিণ্ডের ডান অ্যাট্রিয়ামের সাথে নিচের কোনটি সংযুক্ত থাকে?", options: { A: "পালমোনারি শিরা", B: "পালমোনারি ধমনি", C: "সিস্টেমিক মহাধমনি", D: "ঊর্ধ্ব ও নিম্ন মহাশিরা" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) ঊর্ধ্ব ও নিম্ন মহাশিরা। ডান অলিন্দে (অ্যাট্রিয়ামে) ঊর্ধ্ব মহাশিরা (Superior vena cava) ও নিম্ন মহাশিরা (Inferior vena cava) মিলিত হয়।" },
+      { id: 24, subject: "জীববিজ্ঞান", q: "ফুসফুসকে ঘর্ষণজনিত আঘাত থেকে রক্ষা করে-", options: { A: "প্লুরা", B: "সেরাস ফ্লুইড", C: "লোবিউল", D: "ভিসেরাল ফ্লুইড" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) সেরাস ফ্লুইড। প্লুরাল গহ্বরে অবস্থিত সেরাস ফ্লুইড (প্লুরাল তরল) শ্বসনকালে ফুসফুসকে ঘর্ষণজনিত আঘাত থেকে রক্ষা করে।" },
+      { id: 25, subject: "জীববিজ্ঞান", q: "মূত্রের রঙ হালকা হলুদ হওয়ার জন্য দায়ী হলো-", options: { A: "অ্যামোনিয়া", B: "বিলিরুবিন", C: "ইউরোক্রোম", D: "ইউরিয়া" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) ইউরোক্রোম। ইউরোক্রোম (বা ইউরোপিলিন) রঞ্জকের উপস্থিতির কারণে মূত্রের রঙ হালকা হলুদ হয়।" },
+      { id: 26, subject: "জীববিজ্ঞান", q: "কোন অস্থিতে গ্লেনয়েড গহ্বর থাকে?", options: { A: "স্ক্যাপুলা", B: "হিউমেরাস", C: "রেডিও-আলনা", D: "পেলভিক গার্ডেল" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) স্ক্যাপুলা। স্ক্যাপুলার বহিঃপ্রান্তে অবস্থিত অগভীর গ্লেনয়েড গহ্বরে হিউমেরাসের মস্তক যুক্ত হয়ে কাঁধের সন্ধি গঠন করে।" },
+      { id: 27, subject: "জীববিজ্ঞান", q: "জিহ্বা থেকে মস্তিষ্কে স্বাদের অনুভূতি নিয়ে আসে কোন স্নায়ু?", options: { A: "ভেস্টিবুলার", B: "ককলিয়ার", C: "অলফ্যাক্টরি", D: "ফেসিয়াল" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) ফেসিয়াল। সপ্তম করোটিক স্নায়ু ফেসিয়াল (এবং গ্লসোফ্যারিঞ্জিয়াল) জিহ্বা থেকে স্বাদের অনুভূতি মস্তিষ্কে বহন করে।" },
+      { id: 28, subject: "জীববিজ্ঞান", q: "কর্পাস লুটিয়াম তৈরি হয়-", options: { A: "জরায়ুতে", B: "বৃক্কে", C: "ডিম্বাশয়ে", D: "স্তনগ্রন্থিতে" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) ডিম্বাশয়ে। ডিম্বাণু নিঃসরণের পর ডিম্বাশয়ের অবশিষ্ট গ্রাফিয়ান ফলিকল রূপান্তরিত হয়ে কর্পাস লুটিয়াম (পীতগ্রন্থি) গঠন করে।" },
+      { id: 29, subject: "জীববিজ্ঞান", q: "অশ্রু ও লালায় যে এনজাইম রয়েছে তাকে কী বলে?", options: { A: "লিপোপ্রোটিন", B: "লাইসোজাইম", C: "সিরুমেন", D: "প্রোটিওলাইটিক" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) লাইসোজাইম। অশ্রু ও লালায় উপস্থিত লাইসোজাইম ব্যাকটেরিয়ার কোষপ্রাচীর ধ্বংস করে।" },
+      { id: 30, subject: "জীববিজ্ঞান", q: "Archaeopteryx কে কোন কোন শ্রেণির যোগসূত্র বলা হয়?", options: { A: "উভচর ও পাখি", B: "উভচর ও সরীসৃপ", C: "সরীসৃপ ও পাখি", D: "পাখি ও স্তন্যপায়ী" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) সরীসৃপ ও পাখি। Archaeopteryx-এ সরীসৃপ ও পাখি উভয় শ্রেণির বৈশিষ্ট্য থাকায় একে সরীসৃপ ও পাখির যোগসূত্র বলা হয়।" },
+
+      // রসায়ন (৩১–৫৫)
+      { id: 31, subject: "রসায়ন", q: "চাইনিজ হোয়াইট বলা হয়-", options: { A: "ক্যালসিয়ামকে", B: "চুনকে", C: "কপারকে", D: "জিঙ্ক অক্সাইডকে" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) জিঙ্ক অক্সাইডকে। জিঙ্ক অক্সাইড (ZnO)-কে 'চাইনিজ হোয়াইট' বা 'জিঙ্ক হোয়াইট' বলা হয়।" },
+      { id: 32, subject: "রসায়ন", q: "CO(g) + 2H₂(g) ⇌ CH₃OH(g) বিক্রিয়ায় Kp এর মান হলো-", options: { A: "Kp = Kc(RT)⁻¹", B: "Kp = Kc(RT)⁻²", C: "Kp = Kc", D: "Kp = Kc(RT)²" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) Kp = Kc(RT)⁻²। এখানে Δn = 1 - (1 + 2) = -2; তাই Kp = Kc(RT)⁻²।" },
+      { id: 33, subject: "রসায়ন", q: "HClO₃ মৌলে ক্লোরিনের জারণ সংখ্যা-", options: { A: "+6", B: "+5", C: "-6", D: "-5" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) +5। HClO₃-এ (+1) + Cl + 3(-2) = 0 ⇒ Cl - 5 = 0 ⇒ Cl এর জারণ সংখ্যা +5।" },
+      { id: 34, subject: "রসায়ন", q: "পটাশিয়াম হেক্সাসায়ানো ফেরেট (III) হচ্ছে -", options: { A: "K₃[Fe(CN)₆]", B: "K₄[Fe(CN)₆]", C: "K₂[Fe(CN)₆]", D: "K[Fe(CN)₆]" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) K₃[Fe(CN)₆]। এখানে Fe-এর জারণ সংখ্যা +3 (III) এবং যৌগটি পটাশিয়াম ফেরিসায়ানাইড নামে পরিচিত।" },
+      { id: 35, subject: "রসায়ন", q: "নিচের কোনটিকে সাধারণত তরল-তরল ক্রোমাটোগ্রাফি বলে?", options: { A: "গ্যাস ক্রোমাটোগ্রাফি", B: "কাগজ ক্রোমাটোগ্রাফি", C: "কলাম ক্রোমাটোগ্রাফি", D: "পাতলা স্তর ক্রোমাটোগ্রাফি" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) কাগজ ক্রোমাটোগ্রাফি। কাগজ ক্রোমাটোগ্রাফিতে স্থির ও চলমান দশার পারস্পরিক বণ্টনের মাধ্যমে পৃথকীকরণ ঘটে।" },
+      { id: 36, subject: "রসায়ন", q: "কোন যৌগটিতে আয়নিক, সমযোজী এবং সন্নিবেশ তিন ধরনের বন্ধন বিদ্যমান?", options: { A: "CH₄", B: "CS₂", C: "NH₄Cl", D: "KCN" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) NH₄Cl। অ্যামোনিয়াম ক্লোরাইড (NH₄Cl)-এ NH₄⁺ ও Cl⁻ এর মধ্যে আয়নিক, N–H এর মধ্যে সমযোজী এবং একটি সন্নিবেশ সমযোজী বন্ধন থাকে।" },
+      { id: 37, subject: "রসায়ন", q: "নিচের যৌগগুলোর কোনটিতে H বন্ধন সবচেয়ে শক্তিশালী?", options: { A: "HF", B: "HCl", C: "HBr", D: "HI" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) HF। ফ্লোরিনের তড়িৎ ঋণাত্মকতা সর্বোচ্চ (4.0) হওয়ায় HF-এর হাইড্রোজেন বন্ধন সবচেয়ে শক্তিশালী।" },
+      { id: 38, subject: "রসায়ন", q: "Fe(s) | Fe²⁺(aq) || Br₂(l); Br⁻(aq) | Pt(s) তড়িৎ রাসায়নিক কোষের সঠিক কোষ-বিক্রিয়া কোনটি?", options: { A: "Fe + Br₂ → Fe²⁺ + 2Br⁻", B: "Fe + 2Br⁻ → Fe²⁺ + Br₂", C: "Fe²⁺ + Br₂ → Fe + 2Br⁻", D: "Fe → Fe³⁺ + 2Br⁻" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) Fe + Br₂ → Fe²⁺ + 2Br⁻। অ্যানোডে Fe জারিত হয়ে Fe²⁺ হয় এবং ক্যাথোডে Br₂ বিজারিত হয়ে 2Br⁻ হয়।" },
+      { id: 39, subject: "রসায়ন", q: "কোন যৌগটিতে I₂ এবং NaOH যোগ করলে CHI₃ উৎপন্ন করবে না?", options: { A: "CH₃CH₂OH", B: "CH₃CHOHCH₂CH₃", C: "CH₃COC₆H₅", D: "CH₃CH₂COCH₂CH₃" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) CH₃CH₂COCH₂CH₃। আয়োডোফর্ম পরীক্ষার জন্য CH₃CH(OH)– বা CH₃–C(=O)– গ্রুপ থাকা প্রয়োজন; পেন্টান-৩-ওনে (CH₃CH₂COCH₂CH₃) তা নেই।" },
+      { id: 40, subject: "রসায়ন", q: "বেনজিন বলয় সক্রিয়কারী মূলক কোনটি?", options: { A: "-CHO", B: "-NO₂", C: "-NH₂", D: "-SO₃H" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) -NH₂। অ্যামিনো মূলক (-NH₂) মুক্তজোড় ইলেকট্রন দান করে বেনজিন বলয়কে সক্রিয় করে এবং অর্থো-প্যারা নির্দেশক হিসেবে কাজ করে।" },
+      { id: 41, subject: "রসায়ন", q: "CH₃–CH(C₂H₅)–CH₂–CHBr–CHCl–CH₃ যৌগটির IUPAC নাম হলো-", options: { A: "2-ক্লোরো-3-ব্রোমো-5-ইথাইলহেক্সেন", B: "2-ক্লোরো-3-ব্রোমো-5-মিথাইলহেপ্টেন", C: "3-ব্রোমো-2-ক্লোরো-5-ইথাইলহেক্সেন", D: "3-ব্রোমো-2-ক্লোরো-5-মিথাইলহেপ্টেন" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) 3-ব্রোমো-2-ক্লোরো-5-মিথাইলহেপ্টেন। দীর্ঘতম কার্বন শিকল ৭ কার্বনের (হেপ্টেন) এবং বর্ণানুক্রমিক নম্বরিং অনুযায়ী সঠিক নাম।" },
+      { id: 42, subject: "রসায়ন", q: "নিচের কোনটি বিদ্যুৎ পরিবহন করে না?", options: { A: "কপার", B: "সমুদ্রের পানি", C: "বেনজিন", D: "ম্যাগনেশিয়াম" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) বেনজিন। বেনজিন একটি সমযোজী জৈব তরল যাতে মুক্ত আয়ন বা ইলেকট্রন না থাকায় এটি বিদ্যুৎ পরিবহন করে না।" },
+      { id: 43, subject: "রসায়ন", q: "H₂SO₄ + K₂Cr₂O₇ + KI এর বিক্রিয়ায় প্রধান উৎপাদটি হলো-", options: { A: "K₂SO₄", B: "Cr₂(SO₄)₃", C: "CI₂", D: "CrI₃" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) Cr₂(SO₄)₃। অম্লীয় মাধ্যমে K₂Cr₂O₇ বিজারিত হয়ে ক্রোমিয়াম সালফেট [Cr₂(SO₄)₃] উৎপন্ন করে।" },
+      { id: 44, subject: "রসায়ন", q: "মোলার আয়তন গণনার সঠিক সমীকরণ কোনটি?", options: { A: "V = nPT/R", B: "V = nPR/T", C: "V = rPT/N", D: "V = nRT/P" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) V = nRT/P। আদর্শ গ্যাস সমীকরণ PV = nRT থেকে V = nRT/P পাওয়া যায়।" },
+      { id: 45, subject: "রসায়ন", q: "একটি দ্রবণের হাইড্রোক্সাইড আয়নের ঘনমাত্রা 1.0 × 10⁻⁴ molL⁻¹ হলে pH এর মান কত?", options: { A: "6", B: "9", C: "10", D: "11" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) 10। [OH⁻] = 10⁻⁴ M ⇒ pOH = 4 ⇒ pH = 14 - 4 = 10।" },
+      { id: 46, subject: "রসায়ন", q: "নিম্নলিখিত কোন গ্রুপের মৌলদ্বয় পিরিয়ডিক টেবিলের একই পিরিয়ড শ্রেণিভুক্ত?", options: { A: "Na, K", B: "O, S", C: "Ar, Kr", D: "Cu, Zn" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) Cu, Zn। কপার (Z = 29) ও জিঙ্ক (Z = 30) উভয়ই পর্যায় সারণির ৪র্থ পর্যায় (Period 4)-এর মৌল।" },
+      { id: 47, subject: "রসায়ন", q: "⁹₄Be + ⁴₂X → ¹²₆C + ¹₀n নিউক্লিয়ার বিক্রিয়ায় X-কণাটি কি?", options: { A: "α-particle", B: "β-particle", C: "γ-ray", D: "Neutron" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) α-particle। ভরসংখ্যা ও পারমাণবিক সংখ্যার সামঞ্জস্য অনুযায়ী এখানে X হলো ⁴₂He বা α-কণা।" },
+      { id: 48, subject: "রসায়ন", q: "খাদ্যদ্রব্য সংরক্ষণের জন্য যে ভিনেগার ব্যবহার করা হয়, তা হলো-", options: { A: "CH₃COOH এর 6-10% জলীয় দ্রবণ", B: "CH₃CH₂OH এর 10-15% জলীয় দ্রবণ", C: "C₆H₅COOH এর 15-20% জলীয় দ্রবণ", D: "CH₃CH₂COOH এর 4-8% জলীয় দ্রবণ" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) CH₃COOH এর 6-10% জলীয় দ্রবণ। ইথানোয়িক অ্যাসিড (CH₃COOH)-এর ৬–১০% জলীয় দ্রবণকে সাধারণত ভিনেগার বলা হয়।" },
+      { id: 49, subject: "রসায়ন", q: "নিচের কোনটি কোভেলেন্ট ক্রিস্টাল?", options: { A: "খনিজ লবণ", B: "আইস", C: "ড্রাই আইস", D: "কোয়ার্টজ" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) কোয়ার্টজ। কোয়ার্টজ (SiO₂) একটি ত্রিমাত্রিক সমযোজী বা কোভেলেন্ট নেটওয়ার্ক কেলাস।" },
+      { id: 50, subject: "রসায়ন", q: "NH₄Cl এবং জলীয় NH₃ এর সাথে নিচের কোন আয়নটি অধঃক্ষেপ দিবে?", options: { A: "K⁺", B: "Zn²⁺", C: "Al³⁺", D: "Ni²⁺" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) Al³⁺। NH₄Cl ও NH₄OH বাফার দ্রবণের উপস্থিতিতে Al³⁺ আয়ন Al(OH)₃ হিসেবে অধঃক্ষিপ্ত হয়।" },
+      { id: 51, subject: "রসায়ন", q: "শুষ্ক বরফ (dry ice) কি?", options: { A: "CO", B: "NO", C: "CO₂", D: "CH₄" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) CO₂। কঠিন কার্বন ডাইঅক্সাইডকে (Solid CO₂) শুষ্ক বরফ বা ড্রাই আইস বলে।" },
+      { id: 52, subject: "রসায়ন", q: "মিথেনের দহন তাপ −890.3 KJ mol⁻¹ হলে 1780.6 kJ তাপ উৎপন্ন করতে কত গ্রাম মিথেন প্রয়োজন?", options: { A: "24 g", B: "32 g", C: "16 g", D: "30 g" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) 32 g। 890.3 kJ তাপ পাওয়া যায় 1 mol (16 g) CH₄ থেকে; তাই 1780.6 kJ (2 × 890.3) তাপ পেতে 2 mol = 32 g মিথেন লাগবে।" },
+      { id: 53, subject: "রসায়ন", q: "সেকেন্ডারি স্ট্যান্ডার্ট পদার্থ হচ্ছে-", options: { A: "Na₂CO₃", B: "H₂C₂O₄", C: "HNO₃", D: "K₂Cr₂O₇" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) HNO₃। বিশুদ্ধ ও স্থায়ী নয় এমন পদার্থ যেমন HNO₃, HCl, NaOH সেকেন্ডারি স্ট্যান্ডার্ট পদার্থ।" },
+      { id: 54, subject: "রসায়ন", q: "কার্বন, নাইট্রোজেন ও অক্সিজেনের পারমাণবিক ওজন যথাক্রমে 12, 14 ও 16। নিচের গ্যাসজোড়গুলোর মধ্যে কোনটির ব্যাপন হার সমান?", options: { A: "CO₂ and NO₂", B: "CO₂ and N₂O", C: "CO₂ and CO", D: "N₂O and NO₂" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) CO₂ and N₂O। CO₂ এর আণবিক ভর = 12 + 32 = 44 এবং N₂O এর আণবিক ভর = 28 + 16 = 44; ভর সমান হওয়ায় ব্যাপন হার সমান।" },
+      { id: 55, subject: "রসায়ন", q: "IUPAC পদ্ধতিতে (CH₃)₃C–CH₂–CH(CH₃)₂ যৌগটির নাম কি?", options: { A: "2,2,4-Trimethylpentane", B: "2,3,4-Trimethylpentane", C: "Isopentane", D: "Neooctane" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) 2,2,4-Trimethylpentane। ৫ কার্বনের শিকলে ২, ২ ও ৪ নম্বর কার্বনে তিনটি মিথাইল মূলক থাকায় সঠিক নাম 2,2,4-Trimethylpentane।" },
+
+      // পদার্থবিজ্ঞান (৫৬–৭৫)
+      { id: 56, subject: "পদার্থবিজ্ঞান", q: "100 kg ভরের একটি বস্তুর ভরবেগ 200 kg ms⁻¹ হলে, এর গতিশক্তি কত?", options: { A: "400 J", B: "300 J", C: "200 J", D: "100 J" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) 200 J। Ek = p² / (2m) = (200)² / (2 × 100) = 40000 / 200 = 200 J।" },
+      { id: 57, subject: "পদার্থবিজ্ঞান", q: "1 g ভরের একটি বস্তুকে 0.5 m ব্যাসার্ধের একটি আনুভূমিক বৃত্তাকার পথে 2 ms⁻¹ সমদ্রুতিতে ঘোরানো হচ্ছে। এক পূর্ণ ঘূর্ণনের জন্য প্রয়োজনীয় কাজের মান কত?", options: { A: "0 J", B: "1 J", C: "2 J", D: "4 J" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) 0 J। বৃত্তাকার পথে সমদ্রুতিতে ঘূর্ণনের ক্ষেত্রে কেন্দ্রমুখী বল সরণের সাথে ৯০° কোণে কাজ করে, তাই কৃত কাজ শূন্য (0 J)।" },
+      { id: 58, subject: "পদার্থবিজ্ঞান", q: "এক অতি মানব তার প্রতিপক্ষের বিরুদ্ধে 2800 kg বৃহৎ প্রস্তর খণ্ড ছুড়ে মারে। প্রস্তরখণ্ডটিকে আনুভূমিক 15.0 ms⁻² ত্বরণ দিতে হলে তাকে প্রস্তর খণ্ডটিতে কত আনুভূমিক বল প্রয়োগ করতে হবে?", options: { A: "4.29 × 10³ N", B: "42.0 × 10³ N", C: "2.7 × 10³ N", D: "187 N" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) 42.0 × 10³ N। F = m × a = 2800 × 15 = 42000 N = 42.0 × 10³ N।" },
+      { id: 59, subject: "পদার্থবিজ্ঞান", q: "একটি প্রস্তর খণ্ডকে 196 ms⁻¹ বেগে সোজা উপরের দিকে নিক্ষেপ করা হল। প্রস্তর খণ্ডটির প্রাথমিক অবস্থানে ফিরে আসতে সময় লাগবে।", options: { A: "10 sec", B: "20 sec", C: "30 sec", D: "40 sec" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) 40 sec। T = 2u / g = (2 × 196) / 9.8 = 40 s।" },
+      { id: 60, subject: "পদার্থবিজ্ঞান", q: "A = 2î - ĵ + 2k̂ ও B = 3î - 6ĵ + 2k̂ দুটি দিক রাশি হলে A ও B এর মধ্যবর্তী কোণ হবে?", options: { A: "44.0°", B: "40.4°", C: "45.1°", D: "46.5°" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) 46.5°। A·B = 6 + 6 + 4 = 16; |A| = 3, |B| = 7; cosθ = 16/21 ⇒ θ ≈ 46.5°।" },
+      { id: 61, subject: "পদার্থবিজ্ঞান", q: "নিচের কোনটি ভরের একক নয়?", options: { A: "a.m.u", B: "Nm⁻¹s²", C: "MeV", D: "MeV/c²" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) MeV। MeV (Mega electron volt) হলো শক্তির একক; MeV/c² হলো ভরের একক।" },
+      { id: 62, subject: "পদার্থবিজ্ঞান", q: "কোনো আদর্শ গ্যাসের তাপমাত্রা কেলভিন স্কেলে 4 গুণ বৃদ্ধি পেলে তার অণুগুলোর মূল গড় বর্গবেগ কত গুণ বৃদ্ধি পায়?", options: { A: "4", B: "1/2", C: "2", D: "1" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) 2। c_rms ∝ √T; তাপমাত্রা 4 গুণ হলে c_rms √4 = 2 গুণ বৃদ্ধি পায়।" },
+      { id: 63, subject: "পদার্থবিজ্ঞান", q: "কোনো এক স্থানে একটি সরল দোলকের পরীক্ষণ থেকে প্রাপ্ত T² বনাম L সরল রেখাটির নতি (slope) 1260 সে²/ফুট পাওয়া গেল। ঐ স্থানে g এর মান হবে?", options: { A: "32 ft/s²", B: "990 সেমি/সে²", C: "322 ইঞ্চি/সে²", D: "কোনোটিই নয়" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) কোনোটিই নয়। T² = (4π²/g)L অনুযায়ী 4π²/g = 1260 ⇒ g = 4π²/1260 ≈ 0.0313 ft/s²।" },
+      { id: 64, subject: "পদার্থবিজ্ঞান", q: "ভূপৃষ্ঠের ঊর্ধ্বে h দূরত্বে ঘূর্ণায়মান উপগ্রহের বেগ হলো-", options: { A: "G M / (R + h)", B: "√GM(R + h)", C: "G(R + h)/M", D: "√GM / (R + h)" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) √GM / (R + h)। কক্ষীয় বেগ v = √(GM / (R + h))।" },
+      { id: 65, subject: "পদার্থবিজ্ঞান", q: "পৃথিবী পৃষ্ঠে [gₑ = 9.8 ms⁻²] একটি দোলক ঘড়ি সঠিক সময় দেয়। ঘড়িটি চন্দ্রপৃষ্ঠে [g_m = 1.6 ms⁻²] নেওয়া হলে পৃথিবী পৃষ্ঠের 1 h সময় চন্দ্রপৃষ্ঠে হবে-", options: { A: "(9.8 / 1.6) h", B: "√(1.6 / 9.8) h", C: "√(9.8 / 1.6) h", D: "(1.6 / 9.8) h" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) √(9.8 / 1.6) h। T ∝ 1/√g; তাই দোলনকালের অনুপাত √(gₑ / g_m) = √(9.8 / 1.6)।" },
+      { id: 66, subject: "পদার্থবিজ্ঞান", q: "খাদ্য সংরক্ষণে ব্যবহৃত হয় নিচের কোনটি?", options: { A: "আলফা বিকিরণ", B: "গামা বিকিরণ", C: "কীটনাশক", D: "ক্লোরিন" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) গামা বিকিরণ। খাদ্যদ্রব্য জীবাণুমুক্ত ও দীর্ঘস্থায়ী সংরক্ষণে গামা রশ্মি (ইরেডিয়েশন) ব্যবহৃত হয়।" },
+      { id: 67, subject: "পদার্থবিজ্ঞান", q: "হাবলের টেলিস্কোপ কি?", options: { A: "অপটিক্যাল টেলিস্কোপ", B: "এক্স-রে টেলিস্কোপ", C: "রেডিও টেলিস্কোপ", D: "গামা-রে টেলিস্কোপ" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) অপটিক্যাল টেলিস্কোপ। হাবল স্পেস টেলিস্কোপ মূলত আলোকীয় (Optical), অতিবেগুনি ও অবলোহিত তরঙ্গে পর্যবেক্ষণ করে।" },
+      { id: 68, subject: "পদার্থবিজ্ঞান", q: "একই ধাতুর এবং একই দৈর্ঘ্যের ফিলামেন্ট দ্বারা 100 W ও 25 W এর দুটি বৈদ্যুতিক বাল্ব 100 V এর জন্য তৈরি করা হলো। 100 W ও 25 W বাল্বের ফিলামেন্টের ব্যাসের অনুপাত কত হবে?", options: { A: "4 : 1", B: "√2 : 1", C: "2 : 1", D: "1 : 2" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) 2 : 1। একই ভোল্টেজে R ∝ 1/P এবং R ∝ 1/d² ⇒ d² ∝ P ⇒ d₁/d₂ = √(100/25) = 2 : 1।" },
+      { id: 69, subject: "পদার্থবিজ্ঞান", q: "স্বকীয় আবেশ গুণাঙ্কের সমীকরণ কোনটি?", options: { A: "e = -dΦ/dt", B: "e = -NL dI/dt", C: "e = -M dI/dt", D: "e = -NM dI/dt" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) e = -NL dI/dt (স্বকীয় আবেশ e = -L dI/dt)।" },
+      { id: 70, subject: "পদার্থবিজ্ঞান", q: "কোন রং এর বিচ্যুতি সবচেয়ে বেশি?", options: { A: "হলুদ", B: "লাল", C: "বেগুনি", D: "কমলা" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) বেগুনি। দৃশ্যমান আলোর মধ্যে বেগুনি আলোর তরঙ্গদৈর্ঘ্য সবচেয়ে কম ও প্রতিসরাঙ্ক সবচেয়ে বেশি হওয়ায় বিচ্যুতি সবচেয়ে বেশি।" },
+      { id: 71, subject: "পদার্থবিজ্ঞান", q: "আলোর কণিকা তত্ত্বের প্রবক্তা কে?", options: { A: "টমাস ইয়ং", B: "নিউটন", C: "অ্যালবার্ট আইনস্টাইন", D: "ম্যাক্স প্লাঙ্ক" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) নিউটন। স্যার আইজ্যাক নিউটন আলোর করপাসকুলার বা কণিকা তত্ত্ব প্রদান করেন।" },
+      { id: 72, subject: "পদার্থবিজ্ঞান", q: "বায়ুর সাপেক্ষে কাচের প্রতিসরাঙ্ক 1.5। বায়ুতে এক আলোকবর্ষ 9.4 × 10¹² km হলে কাচে এক আলোকবর্ষের মান কত?", options: { A: "14.1 × 10¹² km", B: "4.7 × 10¹² km", C: "9.4 × 10¹² km", D: "6.27 × 10¹² km" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) 6.27 × 10¹² km। দূরত্ব = (9.4 × 10¹² / 1.5) ≈ 6.27 × 10¹² km।" },
+      { id: 73, subject: "পদার্থবিজ্ঞান", q: "যদি কোনো বস্তু আলোর বেগে চলতে থাকে তবে এর ভর কত হবে?", options: { A: "শূন্য হবে", B: "অপরিবর্তিত থাকবে", C: "কমে যাবে", D: "অসীম হবে" }, answer: "D", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (D) অসীম হবে। আপেক্ষিকতা তত্ত্বানুযায়ী m = m₀ / √(1 - v²/c²); v → c হলে ভর m → ∞ (অসীম) হয়।" },
+      { id: 74, subject: "পদার্থবিজ্ঞান", q: "একটি ট্রানজিস্টরের সবচেয়ে কম ডোপায়িত অঞ্চল হল-", options: { A: "এমিটার", B: "বেস", C: "কালেক্টর", D: "এমিটার ও কালেক্টর" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) বেস। ট্রানজিস্টরের বেস অঞ্চল অত্যন্ত পাতলা এবং সবচেয়ে কম ডোপায়িত (lightly doped) থাকে।" },
+      { id: 75, subject: "পদার্থবিজ্ঞান", q: "তাপগতিবিদ্যার প্রথম সূত্র কোনটি?", options: { A: "ΔQ = ΔU + ΔW", B: "ΔW = ΔQ + ΔU", C: "ΔQ = ΔW - ΔU", D: "ΔW = ΔQ - ΔU" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) ΔQ = ΔU + ΔW। কোনো সিস্টেমে প্রদত্ত তাপ শক্তি অভ্যন্তরীণ শক্তি বৃদ্ধি ও বাহ্যিক কৃত কাজের সমষ্টির সমান।" },
+
+      // English (৭৬–৯০)
+      { id: 76, subject: "English", q: "Synonym of 'sticky' is-", options: { A: "adhesive", B: "silky", C: "irony", D: "glutinous" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) adhesive। 'Sticky' (আঠালো)-এর সমার্থক শব্দ হলো 'adhesive'।" },
+      { id: 77, subject: "English", q: "The antonym of 'utopia' is —.", options: { A: "dystopia", B: "systopia", C: "anarchy", D: "Eden" }, answer: "A", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (A) dystopia। 'Utopia' (আদর্শ সমাজ/স্থান)-এর বিপরীত শব্দ হলো 'dystopia'।" },
+      { id: 78, subject: "English", q: "He finds it hard to — with other students in the class as they are much older than him.", options: { A: "fall through", B: "call in", C: "catch up", D: "come up" }, answer: "C", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (C) catch up। সমান তালে এগিয়ে চলা বা মানিয়ে নেওয়া অর্থে 'catch up' ব্যবহৃত হয়।" },
+      { id: 79, subject: "English", q: "'The man is over the moon' means;", options: { A: "He is a mad", B: "He is extremely happy", C: "He is very tall", D: "He is very wealthy" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) He is extremely happy। 'Over the moon' idiom-এর অর্থ অত্যন্ত আনন্দিত বা খুশি।" },
+      { id: 80, subject: "English", q: "Which of the followings does not change in plural form?", options: { A: "Crab", B: "Deer", C: "Shark", D: "Lobster" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) Deer। 'Deer' শব্দের singular ও plural উভয় রূপই 'deer'।" },
+      { id: 81, subject: "English", q: "Identify the part of speech of the underlined word in 'He never made any mention of the matter that would matter later.'", options: { A: "noun", B: "verb", C: "adjective", D: "adverb" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) verb। এখানে 'would matter' অংশে 'matter' অর্থ গুরুত্বপূর্ণ হওয়া বা গুরুত্ব থাকা—যা একটি verb।" },
+      { id: 82, subject: "English", q: "The meaning of 'It is a cock and bull story' is-", options: { A: "এটা একটা মজার গল্প", B: "এটা একটা আশাব্যঞ্জক গল্প", C: "এটা একটা সত্য কাহিনি", D: "এটা একটা মোরগ ও ষাঁড়ের গল্প" }, answer: "B", explanation: "উত্তরপত্র অনুযায়ী সঠিক উত্তর (B) (প্রশ্নের বিকল্প ও নির্ধারিত উত্তরপত্র অনুযায়ী কী B)।" },
+      { id: 83, subject: "English", q: "The capacity of the students — to be evaluated.", options: { A: "are",
