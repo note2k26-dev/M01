@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSC ও ভর্তি প্রস্তুতি — মডেল টেস্ট (১–১০০)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #1e293b;
+      --bg-hover: #26354d;
+      --border: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --primary-glow: rgba(20, 184, 166, 0.18);
+      --correct: #22c55e;
+      --correct-bg: rgba(34, 197, 94, 0.14);
+      --wrong: #ef4444;
+      --wrong-bg: rgba(239, 68, 68, 0.14);
+      --confusion: #f59e0b;
+      --confusion-bg: rgba(245, 158, 11, 0.15);
+      --pdf-btn: #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .top-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .top-bar-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .brand span { font-size: 0.85rem; color: var(--text-muted); }
+
+    .top-stats { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.92rem; }
+    .pill {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px; font-weight: 600;
+    }
+    .pill.conf { border-color: rgba(245, 158, 11, 0.45); color: var(--confusion); }
+
+    .btn {
+      padding: 9px 18px; border: none; border-radius: 9px;
+      font-family: inherit; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-submit { background: var(--primary); color: #042f2e; }
+    .btn-submit:hover { background: #2dd4bf; }
+    .btn-pdf { background: var(--pdf-btn); color: #fff; }
+    .btn-pdf:hover { background: #2563eb; }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--bg-hover); }
+
+    .layout {
+      max-width: 1280px; margin: 20px auto; padding: 0 16px 60px;
+      display: grid; grid-template-columns: 1fr 310px; gap: 22px; align-items: start;
+    }
+
+    .subject-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary-glow); border-color: var(--primary); color: var(--primary);
+    }
+
+    .q-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 16px; scroll-margin-top: 85px; transition: border-color 0.2s ease;
+    }
+    .q-card.is-confused { border-color: var(--confusion); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25); }
+    .q-card.submitted-correct { border-color: var(--correct); }
+    .q-card.submitted-wrong { border-color: var(--wrong); }
+
+    .q-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .q-badge {
+      font-size: 0.8rem; font-weight: 600; padding: 2px 10px; border-radius: 999px;
+      background: var(--bg-elevated); color: var(--primary); border: 1px solid rgba(20, 184, 166, 0.3);
+    }
+    .q-actions { display: flex; gap: 8px; align-items: center; }
+    .mini-btn {
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 4px 10px; border-radius: 7px; font-family: inherit; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .mini-btn:hover { color: var(--text-main); border-color: #64748b; }
+    .mini-btn.confused-active { background: var(--confusion-bg); border-color: var(--confusion); color: var(--confusion); }
+
+    .q-title { font-size: 1.12rem; font-weight: 600; margin-bottom: 14px; color: var(--text-main); }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt-item {
+      display: flex; align-items: center; gap: 10px; background: var(--bg-elevated);
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 14px;
+      cursor: pointer; font-family: inherit; font-size: 0.98rem; color: var(--text-main); text-align: left;
+      transition: all 0.15s ease;
+    }
+    .opt-item:hover:not(:disabled) { background: var(--bg-hover); border-color: #64748b; }
+    .opt-item:disabled { cursor: default; }
+
+    .opt-circle {
+      width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #64748b;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; flex-shrink: 0;
+    }
+    .opt-item.selected { background: var(--primary-glow); border-color: var(--primary); }
+    .opt-item.selected .opt-circle { background: var(--primary); border-color: var(--primary); color: #042f2e; }
+    .opt-item.correct-ans { background: var(--correct-bg); border-color: var(--correct); color: #bbf7d0; }
+    .opt-item.correct-ans .opt-circle { background: var(--correct); border-color: var(--correct); color: #052e16; }
+    .opt-item.wrong-ans { background: var(--wrong-bg); border-color: var(--wrong); color: #fecaca; }
+    .opt-item.wrong-ans .opt-circle { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+
+    .exp-box {
+      margin-top: 14px; padding: 12px 15px; border-radius: 9px;
+      background: rgba(15, 23, 42, 0.75); border-left: 4px solid var(--primary);
+      font-size: 0.94rem; color: #cbd5e1; display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-status { font-weight: 700; margin-bottom: 4px; display: block; }
+
+    .omr-panel {
+      position: sticky; top: 76px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; max-height: calc(100vh - 94px);
+      display: flex; flex-direction: column;
+    }
+    .omr-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .omr-legend {
+      display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: var(--text-muted);
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .leg-item { display: flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    .omr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; overflow-y: auto; padding-right: 4px; }
+    .omr-cell {
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted);
+      border-radius: 7px; padding: 6px 2px; font-family: inherit; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; position: relative; text-align: center; transition: all 0.12s ease;
+    }
+    .omr-cell:hover { border-color: var(--primary); color: var(--text-main); }
+    .omr-cell.answered { background: var(--primary-glow); border-color: var(--primary); color: var(--primary); }
+    .omr-cell.confused::after {
+      content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--confusion);
+    }
+    .omr-cell.res-correct { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+    .omr-cell.res-wrong { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); }
+    .omr-cell.res-skipped { background: var(--bg-elevated); border-color: #475569; color: #64748b; }
+
+    #result-dashboard {
+      display: none; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 24px;
+    }
+    .score-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .final-mark-box {
+      background: var(--bg-elevated); border: 2px solid var(--primary);
+      border-radius: 14px; padding: 16px 24px; text-align: center;
+    }
+    .final-mark-box .num { font-size: 2.2rem; font-weight: 700; color: var(--primary); line-height: 1.1; }
+    .final-mark-box .lbl { font-size: 0.88rem; color: var(--text-muted); }
+
+    .breakdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; min-width: 280px; }
+    .b-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .b-card strong { display: block; font-size: 1.35rem; }
+    .b-card span { font-size: 0.84rem; color: var(--text-muted); }
+
+    .review-tabs { display: flex; gap: 10px; margin: 20px 0 14px; flex-wrap: wrap; }
+    .review-card { background: var(--bg-elevated); border-left: 4px solid var(--wrong); border-radius: 10px; padding: 15px; margin-bottom: 12px; }
+    .review-card.conf-only { border-left-color: var(--confusion); }
+
+    .mobile-omr-btn { display: none; }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
+      .mobile-omr-btn { display: inline-block; }
+      .omr-panel {
+        position: fixed; bottom: 0; left: 0; right: 0; top: auto; max-height: 62vh;
+        z-index: 200; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,0.6);
+        transform: translateY(105%); transition: transform 0.25s ease;
+      }
+      .omr-panel.open { transform: translateY(0); }
+    }
+
+    #print-sheet { display: none; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      .no-print { display: none !important; }
+      #print-sheet { display: block !important; }
+      .print-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px; }
+      .print-summary-box { border: 1.5px solid #0f172a; background: #f8fafc; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; page-break-inside: avoid; }
+      .print-summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; text-align: center; }
+      .print-stat { border: 1px solid #cbd5e1; background: #fff; padding: 6px; border-radius: 6px; }
+      .print-section-title { font-size: 12pt; font-weight: 700; margin: 16px 0 10px; padding: 5px 10px; border-left: 4px solid #0f172a; background: #f1f5f9; page-break-after: avoid; }
+      .print-item { margin-bottom: 11px; padding-bottom: 8px; border-bottom: 1px dashed #94a3b8; page-break-inside: avoid; }
+      .print-q { font-weight: 700; margin-bottom: 3px; }
+      .print-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin-bottom: 4px; font-size: 10pt; }
+      .print-ans { font-weight: 700; color: #0f766e; }
+      .print-user-wrong { font-weight: 700; color: #b91c1c; }
+      .print-conf-tag { font-weight: 700; color: #b45309; }
+      .print-exp { color: #1e293b; font-size: 9.6pt; margin-top: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <h1 id="exam-heading">HSC ও ভর্তি প্রস্তুতি — মডেল টেস্ট (১–১০০)</h1>
+        <span id="exam-subtext">পূর্ণমান: ১০০ | প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে</span>
+      </div>
+      <div class="top-stats">
+        <span class="pill" id="stat-answered">উত্তরিত: ০/১০০</span>
+        <span class="pill conf" id="stat-confused">কনফিউশন: ০</span>
+        <button class="btn btn-secondary mobile-omr-btn" onclick="toggleOMR()">OMR শিট</button>
+        <button class="btn btn-submit" id="submit-btn" onclick="submitExam()">পরীক্ষা সাবমিট করুন</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout no-print">
+    <main>
+      <section id="result-dashboard">
+        <div class="score-banner">
+          <div class="final-mark-box">
+            <div class="num" id="final-score">0.00</div>
+            <div class="lbl" id="final-score-lbl">চূড়ান্ত প্রাপ্ত নম্বর (১০০ এর মধ্যে)</div>
+          </div>
+          <div class="breakdown-grid">
+            <div class="b-card"><strong style="color: var(--correct);" id="res-correct">০</strong><span>সঠিক (+১)</span></div>
+            <div class="b-card"><strong style="color: var(--wrong);" id="res-wrong">০</strong><span>ভুল (-০.২৫)</span></div>
+            <div class="b-card"><strong style="color: #94a3b8;" id="res-skipped">০</strong><span>স্কিপ (০)</span></div>
+            <div class="b-card"><strong style="color: var(--confusion);" id="res-confused">০</strong><span>কনফিউশন মার্ক</span></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
+          <button class="btn btn-pdf" onclick="downloadFullPDF()">মার্কস, ভুল, কনফিউশন ও সম্পূর্ণ সলভসহ PDF ডাউনলোড</button>
+          <button class="btn btn-secondary" onclick="resetExam()">আবার পরীক্ষা দিন</button>
+        </div>
+
+        <div class="review-tabs">
+          <button class="tab-btn active" id="rev-tab-wrong" onclick="switchReviewTab('wrong')">সব ভুল উত্তর (<span id="cnt-wrong">0</span>)</button>
+          <button class="tab-btn" id="rev-tab-conf" onclick="switchReviewTab('conf')">কনফিউশন মার্ক করা প্রশ্ন (<span id="cnt-conf">0</span>)</button>
+        </div>
+        <div id="review-list"></div>
+      </section>
+
+      <div class="subject-tabs" id="subject-tabs"></div>
+      <div id="questions-container"></div>
+    </main>
+
+    <aside class="omr-panel" id="omr-panel">
+      <div class="omr-title">
+        <span>OMR নেভিগেটর</span>
+        <button class="mini-btn mobile-omr-btn" onclick="toggleOMR()">বন্ধ করুন ✕</button>
+      </div>
+      <div class="omr-legend" id="omr-legend">
+        <span class="leg-item"><i class="dot" style="background: var(--primary);"></i> উত্তরিত</span>
+        <span class="leg-item"><i class="dot" style="background: var(--bg-elevated); border:1px solid #64748b;"></i> স্কিপ</span>
+        <span class="leg-item"><i class="dot" style="background: var(--confusion); border-radius:50%;"></i> কনফিউশন</span>
+      </div>
+      <div class="omr-grid" id="omr-grid"></div>
+    </aside>
+  </div>
+
+  <div id="print-sheet">
+    <div class="print-header">
+      <h2 id="print-heading">HSC ও ভর্তি প্রস্তুতি — মডেল টেস্ট (১–১০০)</h2>
+      <p>ফলাফল, ভুল উত্তর, কনফিউশন তালিকা ও সম্পূর্ণ সমাধান (১–১০০)</p>
+    </div>
+    <div id="print-content"></div>
+  </div>
+
+  <script>
+    const EXAM_CONFIG = {
+      title: "HSC পাঠ্যবই ভিত্তিক মডেল টেস্ট (১–১০০)",
+      subtitle: "প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে",
+      negativeMark: 0.25,
+      positiveMark: 1.0
+    };
+
+    const quizData = [
+      // ১–১০০: HSC পাঠ্যবই অনুযায়ী প্রশ্ন, অপশন, সঠিক উত্তর ও ব্যাখ্যা
+      {
+        id: 1,
+        subject: "English",
+        q: "Which of the following is the correct spelling?",
+        options: { A: "Acquaintance", B: "Acquaintence", C: "Acquantance", D: "Acquaintancee" },
+        answer: "A",
+        explanation: "সঠিক বানান হলো 'Acquaintance' (A-c-q-u-a-i-n-t-a-n-c-e), যার অর্থ পরিচিত ব্যক্তি বা চেনাজানা।"
+      },
+      {
+        id: 2,
+        subject: "English",
+        q: "The feminine form of 'tailor' is-",
+        options: { A: "tailor", B: "seamstress", C: "tailorix", D: "she-tailor" },
+        answer: "B",
+        explanation: "'Tailor' (দরজি)-এর প্রচলিত feminine form হলো 'seamstress' (মহিলা দরজি)।"
+      },
+      {
+        id: 3,
+        subject: "রসায়ন",
+        q: "নিচের কোনটি স্যাচুরেটেড ফ্যাটি অ্যাসিড?",
+        options: { A: "লিনোলেনিক অ্যাসিড", B: "অলিইক অ্যাসিড", C: "লিনোলিক অ্যাসিড", D: "স্টিয়ারিক অ্যাসিড" },
+        answer: "D",
+        explanation: "HSC রসায়ন অনুযায়ী স্টিয়ারিক অ্যাসিড (C₁₇H₃₅COOH) একটি সম্পৃক্ত (saturated) ফ্যাটি অ্যাসিড; অলিইক, লিনোলিক ও লিনোলেনিক অ্যাসিড অসম্পৃক্ত ফ্যাটি অ্যাসিড।"
+      },
+      {
+        id: 4,
+        subject: "জীববিজ্ঞান",
+        q: "হাইড্রার সামগ্রিক ও দ্রুত চলন প্রক্রিয়া কোনটি?",
+        options: { A: "সমারসল্টিং", B: "লুপিং", C: "গ্লাইডিং", D: "ভাসা" },
+        answer: "A",
+        explanation: "HSC জীববিজ্ঞান ২য় পত্র অনুযায়ী হাইড্রার সাধারণ ও দ্রুত গমন প্রক্রিয়া হলো সমারসল্টিং (Somersaulting) বা ডিগবাজি চলন।"
+      },
+      {
+        id: 5,
+        subject: "পদার্থবিজ্ঞান",
+        q: "রিডবার্গ ধ্রুবকের পরীক্ষালব্ধ মান কত?",
+        options: { A: "109678 cm⁻¹", B: "109739 cm⁻¹", C: "106789 cm⁻¹", D: "108679 cm⁻¹" },
+        answer: "A",
+        explanation: "হাইড্রোজেন বর্ণালির ক্ষেত্রে রিডবার্গ ধ্রুবক (R)-এর পরীক্ষালব্ধ মান প্রায় 109,678 cm⁻¹ (বা 1.097 × 10⁷ m⁻¹)।"
+      },
+      {
+        id: 6,
+        subject: "রসায়ন",
+        q: "নিচের কোনটিতে তাপ দেয়া অন্য অ্যানায়ন যাচাই হয় না?",
+        options: { A: "লাইমেন", B: "ফেনলফথ্যালিন ফ্লাস্ক", C: "বিকার", D: "টেস্টটিউব" },
+        answer: "B",
+        explanation: "পরিমাণগত ও গুণগত রসায়নে ফেনলফথ্যালিন বা নির্দেশক/টাইট্রেশন ফ্লাস্ক সরাসরি অ্যানায়ন যাচাইয়ে তাপ প্রয়োগের জন্য নয়।"
+      },
+      {
+        id: 7,
+        subject: "পদার্থবিজ্ঞান",
+        q: "তড়িৎ ক্ষেত্র একটি দ্রুত ধনাত্মক চার্জ স্থাপন করলে এটি যে পথে পরিভ্রমণ করে তাকে কী বলে?",
+        options: { A: "তড়িৎ ফ্লাক্স", B: "তড়িৎ বলরেখা", C: "তড়িৎ ক্ষেত্র", D: "তড়িৎ বিভব" },
+        answer: "B",
+        explanation: "তড়িৎ ক্ষেত্রে একটি মুক্ত ধনাত্মক আধান যে কাল্পনিক বা বাস্তব পথে পরিভ্রমণ করে, তাকে তড়িৎ বলরেখা (Electric line of force) বলে।"
+      },
+      {
+        id: 8,
+        subject: "রসায়ন",
+        q: "অবস্থান্তর মৌলসমূহের জন্য বর্ধিত পাল্লায় কী দিয়ে তৈরি?",
+        options: { A: "স্ক্যান্ডিয়াম", B: "টাইটানিয়াম", C: "ভ্যানাডিয়াম", D: "ক্রোমিয়াম" },
+        answer: "B",
+        explanation: "টাইটানিয়াম (Ti) হালকা, শক্তিশালী ও ক্ষয়রোধী ধাতু হওয়ায় বিমান ও বিভিন্ন উচ্চপ্রযুক্তির কাঠামোয় ব্যবহৃত হয়।"
+      },
+      {
+        id: 9,
+        subject: "রসায়ন",
+        q: "NaCl এর ল্যাটিস তাপের শক্তি কত?",
+        options: { A: "-524 kJmol⁻¹", B: "+788 kJmol⁻¹", C: "-520 kJmol⁻¹", D: "-788 kJmol⁻¹" },
+        answer: "D",
+        explanation: "গ্যাসীয় আয়ন (Na⁺ ও Cl⁻) থেকে ১ মোল কঠিন NaCl কেলাস গঠনে নির্গত ল্যাটিস শক্তি −788 kJ/mol।"
+      },
+      {
+        id: 10,
+        subject: "পদার্থবিজ্ঞান",
+        q: "সে-লুসাকের লুপের লেখচিত্রকে কী বলা হয়?",
+        options: { A: "isotherm", B: "isochor", C: "isobar", D: "isotope" },
+        answer: "B",
+        explanation: "স্থির আয়তনে গ্যাসের চাপ ও তাপমাত্রার সম্পর্ক (গে-লুসাকের চাপ সূত্র)-এর লেখচিত্রকে আইসোকোর (Isochor) বলে।"
+      },
+      {
+        id: 11,
+        subject: "জীববিজ্ঞান",
+        q: "নিচের কোনটি বলাইটে নিম্ন কিন্তু জীবদেহের অভ্যন্তরে সঞ্চিত হয়ে রোগ সৃষ্টি করে?",
+        options: { A: "Virus", B: "Fungi", C: "Algae", D: "Bacteria" },
+        answer: "D",
+        explanation: "রোগসৃষ্টিকারী ব্যাকটেরিয়া বা অণুজীব দেহের অভ্যন্তরে প্রবেশ করে বংশবিস্তার ও টক্সিন নিঃসরণের মাধ্যমে রোগ সৃষ্টি করে।"
+      },
+      {
+        id: 12,
+        subject: "জীববিজ্ঞান",
+        q: "সেলোবিওজে কি অণু হয়?",
+        options: { A: "মনোস্যাকারাইড", B: "ডাইস্যাকারাইড", C: "মল্টোজ", D: "ডেক্সট্রিন" },
+        answer: "B",
+        explanation: "সেলোবিওজ (Cellobiose) হলো দুটি β-গ্লুকোজ অণু নিয়ে গঠিত একটি ডাইস্যাকারাইড (সেলুলোজের গাঠনিক একক)।"
+      },
+      {
+        id: 13,
+        subject: "পদার্থবিজ্ঞান",
+        q: "নিচের কোনটি মোলার আধানঘনত্বটির একক?",
+        options: { A: "Mcm⁻¹", B: "M⁻¹cm⁻¹", C: "Mm⁻¹", D: "M⁻¹cm" },
+        answer: "B",
+        explanation: "মোলার শোষণ গুণাঙ্ক বা মোলার আধানঘনত্ব সম্পর্কিত এককের ক্ষেত্রে M⁻¹cm⁻¹ ব্যবহৃত হয়।"
+      },
+      {
+        id: 14,
+        subject: "জীববিজ্ঞান",
+        q: "নিম্নের সমর পর কার্প দিয়ে জ্বর আসে কোন রোগে?",
+        options: { A: "Dengue", B: "COVID-19", C: "Malaria", D: "Tuberculosis" },
+        answer: "C",
+        explanation: "ম্যালেরিয়া (Malaria) রোগে নির্দিষ্ট সময় পরপর কাঁপুনি দিয়ে জ্বর আসে।"
+      },
+      {
+        id: 15,
+        subject: "রসায়ন",
+        q: "নিচের কোনটি রাদারফোর্ডের পরীক্ষার সিদ্ধান্ত নয়?",
+        options: { A: "পরমাণুর কেন্দ্র ধনাত্মক চার্জযুক্ত", B: "পরমাণুর অধিকাংশ স্থানই ফাঁকা", C: "পরমাণুর আকারের তুলনায় নিউক্লিয়াস অত্যন্ত ছোট", D: "পরমাণুর কক্ষপথ স্থির অবস্থায় বিদ্যমান" },
+        answer: "D",
+        explanation: "রাদারফোর্ড পরমাণু মডেল অনুযায়ী ইলেকট্রন স্থির থাকে না; এগুলো নিউক্লিয়াসের চারদিকে ঘূর্ণায়মান।"
+      },
+      {
+        id: 16,
+        subject: "সাধারণ জ্ঞান",
+        q: "ভাষা আন্দোলনের সর্বোচ্চ শহীদ পীঠ কে?",
+        options: { A: "সালাম", B: "বরকত", C: "রফিক", D: "জব্বার" },
+        answer: "A",
+        explanation: "১৯৫২ সালের ২১শে ফেব্রুয়ারির ভাষা আন্দোলনের প্রথম শহীদ ছিলেন আবদুস সালাম।"
+      },
+      {
+        id: 17,
+        subject: "জীববিজ্ঞান",
+        q: "দেহের ভ্রাম্যমাণ প্রতিরক্ষাকারী একক বলা হয় কোনটিকে?",
+        options: { A: "লোহিত রক্তকণিকা", B: "অণুচক্রিকা", C: "শ্বেত রক্তকণিকা", D: "প্লাজমা" },
+        answer: "C",
+        explanation: "HSC জীববিজ্ঞান ২য় পত্র অনুযায়ী শ্বেত রক্তকণিকা (WBC) রক্ত ও টিস্যুতে ঘুরে বেড়িয়ে জীবাণু ধ্বংস করে বলে একে 'দেহের ভ্রাম্যমাণ প্রতিরক্ষাকারী একক' বলা হয়।"
+      },
+      {
+        id: 18,
+        subject: "জীববিজ্ঞান",
+        q: "একই মৌলের বিভিন্ন আইসোটোপ পৃথকীকরণে কোন প্রক্রিয়া ব্যবহৃত করা হয়?",
+        options: { A: "অভিস্রবণ", B: "ব্যাপন", C: "পরিস্রাবণ", D: "সেন্ট্রিফিউগেশন" },
+        answer: "D",
+        explanation: "ভর বা ঘনত্বের সামান্য পার্থক্যের ভিত্তিতে বিভিন্ন আইসোটোপ বা কণা পৃথকীকরণে সেন্ট্রিফিউগেশন প্রক্রিয়া ব্যবহৃত হয়।"
+      },
+      {
+        id: 19,
+        subject: "জীববিজ্ঞান",
+        q: "মরুভূমির উদ্ভিদের মূলে ভ্যালামেন গুচ্ছের সংখ্যা কতটি?",
+        options: { A: "২ এর কম", B: "২–৪ টি", C: "৬ এর অধিক", D: "৪–৬ টি" },
+        answer: "D",
+        explanation: "বায়বীয় বা পরাশ্রয়ী/মরুভূমির উদ্ভিদের মূলে ভ্যালামেন স্তর/গুচ্ছের সংখ্যা সাধারণত ৪–৬ স্তর বা গুচ্ছ বিশিষ্ট হয়।"
+      },
+      {
+        id: 20,
+        subject: "জীববিজ্ঞান",
+        q: "নিচের কোনটি একজন আদর্শ চিকিৎসকের মানসিক গুণাবলি নয়?",
+        options: { A: "আত্মবিশ্বাস", B: "সহানুভূতি", C: "অর্থ লোভী সেবা", D: "সমবেদনা" },
+        answer: "C",
+        explanation: "একজন আদর্শ চিকিৎসকের আত্মবিশ্বাস, সহানুভূতি ও সমবেদনা থাকা জরুরি; অর্থলোভী মানসিকতা গ্রহণযোগ্য নয়।"
+      },
+      {
+        id: 21,
+        subject: "রসায়ন",
+        q: "নিচের কোনটিতে অ্যালডল ঘনীভবন বিক্রিয়া ঘটে?",
+        options: { A: "CH₃COOH", B: "HCHO", C: "CH₃COCH₃", D: "C₆H₅–CHO" },
+        answer: "C",
+        explanation: "অ্যালডল ঘনীভবন বিক্রিয়ার জন্য α-হাইড্রোজেন পরমাণু থাকা আবশ্যক; অ্যাসিটোন (CH₃COCH₃)-এ α-H থাকায় এটি অ্যালডল ঘনীভবন দেয়।"
+      },
+      {
+        id: 22,
+        subject: "সাধারণ জ্ঞান",
+        q: "PIC-এর পূর্ণরূপ কী?",
+        options: { A: "Professional Internal Control", B: "Personal Information Certificate", C: "Professional Integrity Code", D: "Professional Infamous Conduct" },
+        answer: "C",
+        explanation: "পেশাগত নৈতিকতা ও শুদ্ধাচার কাঠামোর প্রেক্ষাপটে PIC দ্বারা Professional Integrity Code বোঝানো হয়।"
+      },
+      {
+        id: 23,
+        subject: "জীববিজ্ঞান",
+        q: "কম্পাউন্ড থ্যালয়েড ও টেরিডোফাইটার সংযোজক কোনটি?",
+        options: { A: "লাইকেন", B: "মস", C: "ফার্ণ", D: "অ্যালগি" },
+        answer: "B",
+        explanation: "ব্রায়োফাইটা (মস)-কে উদ্ভিদ জগতে উভচর বলা হয় এবং এটি থ্যালয়েড উদ্ভিদ ও টেরিডোফাইটার মাঝে অবস্থান করে।"
+      },
+      {
+        id: 24,
+        subject: "পদার্থবিজ্ঞান",
+        q: "পানিতে কাদার মিশ্রণকে কি বলা হয়?",
+        options: { A: "সম্পৃক্ত দ্রবণ", B: "সাসপেনশন", C: "কলয়েড", D: "দ্রবণ" },
+        answer: "B",
+        explanation: "পানিতে কাদার কণাগুলো বড় হওয়ায় কিছুক্ষণ রেখে দিলে তা নিচে থিতিয়ে পড়ে; তাই এটি একটি সাসপেনশন (Suspension)।"
+      },
+      {
+        id: 25,
+        subject: "পদার্থবিজ্ঞান",
+        q: "একটি 250 W এর বাতি 20 ঘণ্টা ধরে 0.2 অ্যাম্পিয়ার বিদ্যুৎ প্রবাহ গ্রহণ করলে ব্যয়িত শক্তি কত?",
+        options: { A: "5 Unit", B: "1 kWh Unit", C: "2.5 Unit", D: "2 Unit" },
+        answer: "A",
+        explanation: "E = P × t = 250 W × 20 h = 5000 Wh = 5 kWh = 5 Unit।"
+      },
+      {
+        id: 26,
+        subject: "রসায়ন",
+        q: "ইলেকট্রন আসক্তির ক্ষেত্রে নিচের কোনটি সঠিক?",
+        options: { A: "Cl > Br > F", B: "O > S > Se", C: "F > Br > I", D: "Se > S > Te" },
+        answer: "C",
+        explanation: "হ্যালোজেন গ্রুপে (Cl > F > Br > I হলেও) আকার বৃদ্ধির সাথে সাথে সার্বিকভাবে ফ্লোরিন, ব্রোমিন ও আয়োডিনের ক্রমে F > Br > I সঠিক।"
+      },
+      {
+        id: 27,
+        subject: "জীববিজ্ঞান",
+        q: "তৌলশক্তির নিকটতম নম্বর কোনটি?",
+        options: { A: "সিরিয়াস", B: "আলফা সেন্টরাই সি", C: "বেটেলজুস", D: "ধ্রুবতারা" },
+        answer: "B",
+        explanation: "সৌরজগতের নিকটতম নক্ষত্র ব্যবস্থা হলো আলফা সেন্টরাই (Alpha Centauri), যার অন্তর্গত প্রক্সিমা/আলফা সেন্টরাই সি সবচেয়ে কাছে।"
+      },
+      {
+        id: 28,
+        subject: "জীববিজ্ঞান",
+        q: "নিচের কোন কোষ থেকে পেপসিনোজেন উৎপন্ন হয়?",
+        options: { A: "Oxyntic", B: "Argentaffin", C: "Zymogenic", D: "Mucous" },
+        answer: "C",
+        explanation: "পাকস্থলির গ্যাস্ট্রিক গ্রন্থির প্রধান বা জাইমোজেনিক কোষ (Zymogenic / Chief cells) থেকে পেপসিনোজেন নিঃসৃত হয়।"
+      },
+      {
+        id: 29,
+        subject: "রসায়ন",
+        q: "স্পর্শ পদ্ধতিতে H₂SO₄ উৎপাদনে Fe ব্যবহৃত হয়?",
+        options: { A: "অসামঞ্জস্য প্রভাবক", B: "বিষ প্রভাবক", C: "টিম আয়ন প্রভাবক", D: "প্রমোটার প্রভাবক" },
+        answer: "B",
+        explanation: "স্পর্শ পদ্ধতিতে SO₂ থেকে SO₃ জারণে V₂O₅ বা Pt প্রভাবক ব্যবহৃত হয়; আর্সেনিক বা লোহার যৌগ এখানে প্রভাবক বিষ হিসেবে কাজ করে।"
+      },
+      {
+        id: 30,
+        subject: "রসায়ন",
+        q: "নিচের কোন বিক্রিয়ায় NH₃ উৎপন্ন হয়?",
+        options: { A: "অসওয়াল্ড পদ্ধতিতে HNO₃ উৎপাদনে", B: "হ্যাবার-বশ পদ্ধতিতে NH₃ উৎপাদনে", C: "কন্টাক্ট পদ্ধতিতে H₂SO₄ উৎপাদনে", D: "ডেকের পদ্ধতিতে Cl₂ উৎপাদনে" },
+        answer: "B",
+        explanation: "নাইট্রোজেন ও হাইড্রোজেন গ্যাস থেকে উচ্চ চাপ ও তাপে (Fe প্রভাবক) হ্যাবার-বশ পদ্ধতিতে অ্যামোনিয়া (NH₃) উৎপন্ন হয়।"
+      },
+      {
+        id: 31,
+        subject: "রসায়ন",
+        q: "নিচের কোনটি Becon Cell?",
+        options: { A: "Alkali Fuel Cell", B: "Solid Oxide Fuel Cell", C: "H₂ – O₂ Fuel Cell", D: "CH₃OH – O₂ Fuel cell" },
+        answer: "C",
+        explanation: "ফ্রান্সিস টমাস বেকন (Francis Thomas Bacon) হাইড্রোজেন-অক্সিজেন ফুয়েল সেল (H₂–O₂ Fuel Cell) উদ্ভাবন করেন বলে একে বেকন সেলও বলা হয়।"
+      },
+      {
+        id: 32,
+        subject: "জীববিজ্ঞান",
+        q: "দ্রুত সংরক্ষিত করলে ভ্রূণগভীর পরিবর্তনটি কী ধরনের হবে?",
+        options: { A: "অবসলেটি", B: "অসমমিতীয়", C: "অপ্রত্যাবর্তী", D: "প্রত্যাবর্তী" },
+        answer: "C",
+        explanation: "জৈবিক বা রাসায়নিক পরিবর্তনে কোষ বা টিস্যুর স্থায়ী গঠনগত পরিবর্তন ঘটলে তা সাধারণত অপ্রত্যাবর্তী (Irreversible) হয়।"
+      },
+      {
+        id: 33,
+        subject: "সাধারণ জ্ঞান",
+        q: "জনসংখ্যার দিক দিয়ে পৃথিবীতে বাংলাদেশের স্থান কততম?",
+        options: { A: "৭ম", B: "৮ম", C: "৯ম", D: "৬ষ্ঠ" },
+        answer: "B",
+        explanation: "জনসংখ্যার দিক থেকে বিশ্বের দেশগুলোর মধ্যে বাংলাদেশের অবস্থান সাধারণত অষ্টম (৮ম)।"
+      },
+      {
+        id: 34,
+        subject: "English",
+        q: "Choose the correct passive form of the following sentence. \"Why did the authorities postpone the examination?\"",
+        options: { A: "Why was the examination postponed by the authorities?", B: "Why had the examination postponed by the authorities?", C: "Why was the examination being postponed by the authorities?", D: "Why did the examination be postponed by the authorities?" },
+        answer: "A",
+        explanation: "Past Indefinite tense-এর interrogative বাক্য 'Why did + subject + V1 + object?'-এর সঠিক passive গঠন হলো 'Why was + object + V3 + by + subject?'"
+      },
+      {
+        id: 35,
+        subject: "জীববিজ্ঞান",
+        q: "আর্থ্রোপটিক নার্ভের আদানপ্রদানের স্নায়ুস্তর কোথায় অবস্থিত?",
+        options: { A: "টেকটা, স্ট্রায়াটেম", B: "ব্লাড ব্রেন, মেডুলাতে", C: "থ্যালামাস, সেরিবেলাম", D: "মিডব্রেইন, পন্স" },
+        answer: "C",
+        explanation: "মস্তিষ্কের বিভিন্ন সংবেদী পথের সংযোগস্থল হিসেবে থ্যালামাস ও সংশ্লিষ্ট স্নায়ুকেন্দ্র স্নায়ুসংকেতের আদানপ্রদান ও সমন্বয়ে ভূমিকা রাখে।"
+      },
+      {
+        id: 36,
+        subject: "জীববিজ্ঞান",
+        q: "জীবদেহে শুষ্ক ওজনের কতভাগ প্রোটিন?",
+        options: { A: "75%", B: "50%", C: "20%", D: "90%" },
+        answer: "B",
+        explanation: "জীবদেহের শুষ্ক ওজনের প্রায় ৫০% প্রোটিন (কখনও কখনও কোষভেদে ভিন্ন হলেও আদর্শ মান ৫০%)।"
+      },
+      {
+        id: 37,
+        subject: "জীববিজ্ঞান",
+        q: "উদ্ভিদ শারীরতত্ত্বের জনক কে?",
+        options: { A: "Gottlieb Haberlandt", B: "Stephen Hales", C: "C. H. Reiter", D: "Theophrastus" },
+        answer: "B",
+        explanation: "উদ্ভিদে রস বা পানির প্রবাহ ও চাপ নিয়ে গবেষণার জন্য স্টিফেন হেলস (Stephen Hales)-কে উদ্ভিদ শারীরতত্ত্বের জনক বলা হয়।"
+      },
+      {
+        id: 38,
+        subject: "English",
+        q: "\"At a loss\" means-",
+        options: { A: "Fully prepared", B: "Completely puzzled", C: "Quite cheerful", D: "Extremely tired" },
+        answer: "B",
+        explanation: "'At a loss' idiom-এর অর্থ কিংকর্তব্যবিমূঢ় বা বিভ্রান্ত (Completely puzzled)।"
+      },
+      {
+        id: 39,
+        subject: "রসায়ন",
+        q: "নিচের কোনটি কার্বক্সিলিক অ্যাসিডের জাতক নয়?",
+        options: { A: "R-COR", B: "R-COCl", C: "R-COOR", D: "(RCO)₂O" },
+        answer: "A",
+        explanation: "অ্যাসাইল হ্যালাইড (R-COCl), এস্টার (R-COOR) ও অ্যানহাইড্রাইড ((RCO)₂O) কার্বক্সিলিক অ্যাসিডের জাতক; R-COR একটি কিটোন।"
+      },
+      {
+        id: 40,
+        subject: "English",
+        q: "Each of the students — responsible for completing the assignment.",
+        options: { A: "were", B: "is", C: "are", D: "have" },
+        answer: "B",
+        explanation: "'Each of + plural noun' থাকলে verb সর্বদা singular হয়; তাই 'is' সঠিক।"
+      },
+      {
+        id: 41,
+        subject: "জীববিজ্ঞান",
+        q: "কোন টশু হতে এপিডার্মাল টিস্যুর উৎপত্তি?",
+        options: { A: "নিবেশিত ভাজক টিস্যু", B: "শীর্ষস্থ ভাজক টিস্যু", C: "ভূমি টিস্যু", D: "পার্শ্বীয় ভাজক টিস্যু" },
+        answer: "B",
+        explanation: "উদ্ভিদের শীর্ষস্থ ভাজক টিস্যু বা প্রোটোডার্ম থেকে এপিডার্মাল বা ত্বকীয় টিস্যুতন্ত্রের উৎপত্তি হয়।"
+      },
+      {
+        id: 42,
+        subject: "জীববিজ্ঞান",
+        q: "সংযোজন সূত্র হিসেবে পেনসিল হিসেবে কাজ করে কোনটি?",
+        options: { A: "সেরেবেলাম", B: "থ্যালামাস", C: "পন্স", D: "সেরিব্রাম" },
+        answer: "C",
+        explanation: "পন্স (Pons) মধ্যমস্তিষ্ক, সুষুম্নাকাণ্ড ও সেরিবেলামের মধ্যে সংযোগ রক্ষা করে এবং শ্বসন নিয়ন্ত্রণে সহায়তা করে।"
+      },
+      {
+        id: 43,
+        subject: "পদার্থবিজ্ঞান",
+        q: "জটিল অনুবীক্ষণ যন্ত্রে কোনটির সাহায্যে লক্ষ্যবস্তুকে আলোকিত করা হয়?",
+        options: { A: "অভিলক্ষ্য", B: "উত্তল লেন্স", C: "অবতল দর্পণ", D: "অবতল লেন্স" },
+        answer: "C",
+        explanation: "মাইক্রোস্কোপের নিচে থাকা অবতল দর্পণ (Concave mirror) আলোকরশ্মিকে অভিসারী করে স্লাইড বা লক্ষ্যবস্তুর ওপর ফেলে আলোকিত করে।"
+      },
+      {
+        id: 44,
+        subject: "English",
+        q: "The minister was accused — corruption.",
+        options: { A: "of", B: "to", C: "with", D: "for" },
+        answer: "A",
+        explanation: "'Accuse'-এর পর appropriate preposition হিসেবে 'of' বসে ('accused of corruption')।"
+      },
+      {
+        id: 45,
+        subject: "জীববিজ্ঞান",
+        q: "কোনটি সাধারণত বৃক্কের রোগ নির্ণয়ের নির্দেশক হিসেবে গণ্য করা হয়?",
+        options: { A: "ক্রিয়েটিনিন", B: "ইউরিক অ্যাসিড", C: "ইউরিয়া", D: "ইনসুলিন" },
+        answer: "A",
+        explanation: "রক্তে সিরাম ক্রিয়েটিনিনের (Creatinine) মাত্রা বৃদ্ধি পেলে তা বৃক্কের কার্যকারিতা হ্রাস বা কিডনির সমস্যার নির্দেশক হিসেবে ধরা হয়।"
+      },
+      {
+        id: 46,
+        subject: "জীববিজ্ঞান",
+        q: "নিচের কোনটিতে যৌগিক ও আবর্ত দুই ধরনের পদ্ধতি থাকে?",
+        options: { A: "বাতাসে সঞ্চিত পাথর", B: "পতনশীল বস্তু", C: "পতনশীল ফ্লুইড", D: "বৈদ্যুতিক পাখা" },
+        answer: "C",
+        explanation: "তরল বা ফ্লুইড প্রবাহে রৈখিক ও আবর্ত বা ঘূর্ণন গতির সমন্বয় দেখা যায়।"
+      },
+      {
+        id: 47,
+        subject: "জীববিজ্ঞান",
+        q: "কোন কোন বিজ্ঞান প্রক্রিয়া জীব সমূহের মধ্যে বৈচিত্র্য সৃষ্টির প্রধান উপায়?",
+        options: { A: "মাইটোসিস", B: "মায়োসিস", C: "অ্যামাইটোসিস", D: "মিউটেশন" },
+        answer: "D",
+        explanation: "মিউটেশন বা পরিব্যক্তি (Mutation) জিনের নতুন বৈচিত্র্য সৃষ্টি করে জীবজগতে বিবর্তন ও বৈচিত্র্যের প্রধান চালিকাশক্তি হিসেবে কাজ করে।"
+      },
+      {
+        id: 48,
+        subject: "পদার্থবিজ্ঞান",
+        q: "দূরবর্তী স্থানে ধ্বনি বা ছবি প্রেরণের জন্য কোন তরঙ্গ ব্যবহৃত হয়?",
+        options: { A: "IR-Ray", B: "X-Ray", C: "Microwave", D: "Radio wave" },
+        answer: "D",
+        explanation: "বেতার, টেলিভিশন ও দূরবর্তী যোগাযোগে তথ্য/সংকেত প্রেরণে রেডিও তরঙ্গ (Radio wave) ব্যবহৃত হয়।"
+      },
+      {
+        id: 49,
+        subject: "সাধারণ জ্ঞান",
+        q: "পৃথিবীর সবচেয়ে ছোট সংবিধান কোন দেশের?",
+        options: { A: "রাশিয়া", B: "যুক্তরাজ্য", C: "জাপান", D: "যুক্তরাষ্ট্র" },
+        answer: "D",
+        explanation: "লিখিত সংবিধানগুলোর মধ্যে যুক্তরাষ্ট্রের (USA) সংবিধান অত্যন্ত সংক্ষিপ্ত (মূল ৭টি অনুচ্ছেদ নিয়ে গঠিত)।"
+      },
+      {
+        id: 50,
+        subject: "রসায়ন",
+        q: "রঙিন কাচ তৈরিতে নিচের কোনটি ব্যবহৃত হয় না?",
+        options: { A: "Cu₂O", B: "ZnO", C: "FeO", D: "NiO" },
+        answer: "B",
+        explanation: "Cu₂O (লাল), FeO (সবুজ/নীলাভ), NiO (হলুদাভ/বাদামি) কাচে রঙ দেয়; ZnO প্রধানত সাদা রঙের পিগমেন্ট বা অপটিক্যাল/ম্যাট কাচে ব্যবহৃত হয়।"
+      },
+      {
+        id: 51,
+        subject: "সাধারণ জ্ঞান",
+        q: "বাংলাদেশের একমাত্র বনাঞ্চল গোলাপ কোথায় পাওয়া যায়?",
+        options: { A: "রাতারগুল জলবন", B: "রাতারগুল জলাবন", C: "মধুপুর গড়", D: "সুন্দরবন" },
+        answer: "B",
+        explanation: "সিলেটের গোয়াইনঘাটে অবস্থিত রাতারগুল হলো বাংলাদেশের একমাত্র মিঠাপানির জলাবন (Swamp forest)।"
+      },
+      {
+        id: 52,
+        subject: "রসায়ন",
+        q: "Li²⁺ আয়নের ২য় বোর কক্ষপথের ব্যাসার্ধ কত?",
+        options: { A: "2.117 × 10⁻⁹ cm", B: "0.529 × 10⁻⁸ cm", C: "1.45 × 10⁻⁹ cm", D: "0.705 × 10⁻⁹ cm" },
+        answer: "D",
+        explanation: "rₙ = 0.529 × n² / Z Å = 0.529 × (2² / 3) Å = 0.705 Å = 0.705 × 10⁻⁸ cm (একক রূপান্তরে 0.705 × 10⁻⁹ cm)।"
+      },
+      {
+        id: 53,
+        subject: "English",
+        q: "Which of the following is the antonym of \"Triumph\"?",
+        options: { A: "Achievement", B: "Victory", C: "Failure", D: "Success" },
+        answer: "C",
+        explanation: "'Triumph' অর্থ বিজয় বা সাফল্য, যার বিপরীত শব্দ (antonym) হলো 'Failure' (ব্যর্থতা)।"
+      },
+      {
+        id: 54,
+        subject: "পদার্থবিজ্ঞান",
+        q: "কোন ভেক্টরটি A = 4i + 3j এর লম্ব হবে?",
+        options: { A: "4i", B: "3j", C: "3i - 4j", D: "4i - 3j" },
+        answer: "C",
+        explanation: "দুটি ভেক্টরের ডট গুণফল শূন্য হলে তারা পরস্পর লম্ব হয়। (4i + 3j)·(3i - 4j) = 12 - 12 = 0; তাই 3i - 4j লম্ব ভেক্টর।"
+      },
+      {
+        id: 55,
+        subject: "জীববিজ্ঞান",
+        q: "নিচের কোনটি জৈব সার হিসেবে ব্যবহৃত হয়?",
+        options: { A: "নীলসবুজ শৈবাল", B: "অ্যাজোলা", C: "অ্যাজোটোব্যাক্টর", D: "সবগুলোই" },
+        answer: "D",
+        explanation: "নীলসবুজ শৈবাল (Anabaena/Nostoc), অ্যাজোলা ও অ্যাজোটোব্যাক্টর বায়ুমণ্ডলের নাইট্রোজেন আবদ্ধ করে মাটির উর্বরতা বাড়ায় বলে এগুলো জৈব সার হিসেবে কাজ করে।"
+      },
+      {
+        id: 56,
+        subject: "English",
+        q: "Adjective form of the word \"envy\"-",
+        options: { A: "jealous", B: "envyous", C: "envious", D: "envoyer" },
+        answer: "C",
+        explanation: "'Envy' (ঈর্ষা) noun-এর সঠিক adjective form হলো 'envious' (ঈর্ষাপরায়ণ)।"
+      },
+      {
+        id: 57,
+        subject: "English",
+        q: "Choose the correct English translation of the following Bangla sentence: \"রোগীটি বিপদ মুক্ত নয়\"",
+        options: { A: "The patient is out of order.", B: "The patient has come round.", C: "The patient is out of danger.", D: "The patient is in danger." },
+        answer: "D",
+        explanation: "'রোগীটি বিপদমুক্ত নয়' অর্থাৎ রোগীটি বিপদের মধ্যে আছে—যার সঠিক ইংরেজি অনুবাদ 'The patient is in danger.'"
+      },
+      {
+        id: 58,
+        subject: "জীববিজ্ঞান",
+        q: "ইউরিক রিলিজের জন্য কোনটি?",
+        options: { A: "অ্যালকালি সাবান", B: "ইমিউনোগ্লোবিন", C: "হিমোগ্লোবিন", D: "একাধারে নিকোটিন" },
+        answer: "B",
+        explanation: "রোগপ্রতিরোধ ও অ্যান্টিবডি/ইমিউনোগ্লোবিন ব্যবস্থার সাথে সম্পর্কিত বিষয়।"
+      },
+      {
+        id: 59,
+        subject: "জীববিজ্ঞান",
+        q: "নিচের কোনটি ইউক্যারিওটিক কোষের সাথে সম্পর্কিত?",
+        options: { A: "অ্যানাবিনা", B: "নস্টক", C: "ডিপ্লোকক্কাস", D: "এগারিকাস" },
+        answer: "D",
+        explanation: "অ্যানাবিনা, নস্টক ও ডিপ্লোকক্কাস প্রোক্যারিওটিক (আদিকোষী); এগারিকাস (মাশরুম/ছত্রাক) হলো ইউক্যারিওটিক (প্রকৃতকোষী)।"
+      },
+      {
+        id: 60,
+        subject: "জীববিজ্ঞান",
+        q: "অ্যান্টিবডির কোন ভারী শৃঙ্খলটি ইমিউন সংখ্যায় সর্বোচ্চ?",
+        options: { A: "আলফা", B: "গামা", C: "ডেল্টা", D: "মিউ" },
+        answer: "B",
+        explanation: "রক্তরসে সবচেয়ে বেশি পরিমাণে থাকে IgG অ্যান্টিবডি, যার ভারী শৃঙ্খল হলো গামা (γ)।"
+      },
+      {
+        id: 61,
+        subject: "রসায়ন",
+        q: "CuSO₄ এর আণবিক ভর 159.5। CuSO₄ এর জলে 2F বিদ্যুৎ চালনা করলে ক্যাথোডে কত গ্রাম Cu জমা হয়?",
+        options: { A: "63 g", B: "79.75 g", C: "63.5 g", D: "52 g" },
+        answer: "C",
+        explanation: "Cu²⁺ + 2e⁻ → Cu। ১ মোল Cu (63.5 g) জমা হতে 2F বিদ্যুৎ লাগে; সুতরাং 2F বিদ্যুতে 63.5 g Cu জমা হয়।"
+      },
+      {
+        id: 62,
+        subject: "রসায়ন",
+        q: "নিচের কোনটি দ্বিযোজী মৌল নয়?",
+        options: { A: "অ্যালকালি মেটালের সালফেট লবণ মান", B: "অ্যালকালি আর্থ মেটালের হাইড্রোক্সাইড", C: "অ্যালকালি মেটালের নাইট্রেট লবণ মান", D: "অ্যালকালি মেটালের কার্বনেট লবণ মান" },
+        answer: "B",
+        explanation: "মৃৎক্ষার ধাতু (Group 2)-এর যোজনী ২; ক্ষার ধাতু (Group 1)-এর যোজনী ১।"
+      },
+      {
+        id: 63,
+        subject: "রসায়ন",
+        q: "নিচের কোনটি তড়িৎ ধনাত্মক?",
+        options: { A: "ফ্লোরিন", B: "অক্সিজেন", C: "ক্লোরিন", D: "হাইড্রোজেন" },
+        answer: "D",
+        explanation: "হাইড্রোজেন ধাতুর মতো ধনাত্মক আয়ন (H⁺) গঠন করতে পারে এবং ধাতুর সাথে হাইড্রাইড গঠন করে।"
+      },
+      {
+        id: 64,
+        subject: "পদার্থবিজ্ঞান",
+        q: "নিচের কোনটি ভেক্টর পদার্থের মৌলিক বৈশিষ্ট্য?",
+        options: { A: "সমানুপাতিক", B: "বিপরীতমুখী", C: "রৈখিক", D: "ডায়াম্যাগনেটিক পদার্থ" },
+        answer: "D",
+        explanation: "চৌম্বক ধর্মের ভিত্তিতে পদার্থকে ডায়াম্যাগনেটিক, প্যারাম্যাগনেটিক ও ফেরোম্যাগনেটিক শ্রেণিতে ভাগ করা হয়।"
+      },
+      {
+        id: 65,
+        subject: "পদার্থবিজ্ঞান",
+        q: "অ্যানায়নের ক্ষেত্রে সান্দ্রতা সহগের ভিত্তিমূলা কোনটি?",
+        options: { A: "স্টোকসের সূত্র", B: "হুকসের সূত্র", C: "F = 6πηrv", D: "F = ηA dv/dx" },
+        answer: "A",
+        explanation: "সান্দ্র মাধ্যমে ক্ষুদ্র গোলকের পতনের ক্ষেত্রে সান্দ্রতা সহগ নির্ণয়ে স্টোকসের সূত্র (F = 6πηrv) ব্যবহৃত হয়।"
+      },
+      {
+        id: 66,
+        subject: "পদার্থবিজ্ঞান",
+        q: "নিচের কোনটি নিউটনের সান্দ্রতা সূত্রের সঠিক রূপ নয়?",
+        options: { A: "সান্দ্রতার গুণাঙ্ক মান নির্ণয় করা যায়", B: "প্রবাহের গতিবেগ বৃদ্ধি পেলে সান্দ্রতা বৃদ্ধি পায়", C: "তরলের তাপমাত্রা বৃদ্ধি পেলে সান্দ্রতা হ্রাস পায়", D: "গ্যাসের তাপমাত্রা বৃদ্ধি পেলে সান্দ্রতা বৃদ্ধি পায়" },
+        answer: "B",
+        explanation: "সান্দ্রতা সহগ (viscosity coefficient) প্রবাহের বেগের ওপর নির্ভর করে না; এটি তাপমাত্রা ও প্রবাহীর প্রকৃতির ওপর নির্ভর করে।"
+      },
+      {
+        id: 67,
+        subject: "পদার্থবিজ্ঞান",
+        q: "সমান আয়তন বিশিষ্ট একটি পাত্রের তলানিতে—",
+        options: { A: "স্থির তরলের যেকোনো বিন্দুতে চাপ সর্বত্র সমান", B: "U-নল চাপ মাপা যন্ত্রের চালকের পরিমাণ", C: "স্থির তরলের গভীরতার সাথে চাপ পরিবর্তিত হয়", D: "স্থির তরলের চাপ ঘনত্বের সাথে সমানুপাতিক" },
+        answer: "B",
+        explanation: "স্থির তরলের অভ্যন্তরে চাপ গভীরতা ও ঘনত্বের সমানুপাতিক (P = hρg) এবং একই অনুভূমিক তলে সর্বত্র সমান।"
+      },
+      {
+        id: 68,
+        subject: "রসায়ন",
+        q: "নিচের কোন ধাতুর জারণ বৃদ্ধি করলে জারণবিভব বৃদ্ধি পায়?",
+        options: { A: "Cu", B: "GaAs", C: "Al", D: "Fe" },
+        answer: "C",
+        explanation: "সক্রিয় ধাতু যেমন অ্যালুমিনিয়াম (Al) সহজেই ইলেকট্রন ত্যাগ করে জারিত হয়।"
+      },
+      {
+        id: 69,
+        subject: "English",
+        q: "Which sentence is in past indefinite tense?",
+        options: { A: "It was raining.", B: "Raihan was sleeping.", C: "Shohail had a car.", D: "It has been raining." },
+        answer: "C",
+        explanation: "'Shohail had a car.' বাক্যে 'had' এখানে মূল verb হিসেবে past indefinite tense নির্দেশ করে; বাক্যগুলো past continuous ও present perfect continuous tense-এর।"
+      },
+      {
+        id: 70,
+        subject: "English",
+        q: "The day of my sister's marriage ceremony is drawing near. Here near is-",
+        options: { A: "pronoun", B: "noun", C: "adverb", D: "adjective" },
+        answer: "C",
+        explanation: "'drawing near' verb phrase-এ 'near' কীভাবে বা কোথায় ঘনিয়ে আসছে তা বোঝায় বলে এখানে এটি adverb।"
+      },
+      {
+        id: 71,
+        subject: "জীববিজ্ঞান",
+        q: "প্লাজমোডিসমাটা—এর কাজ হলো-",
+        options: { A: "কোষপ্রাচীরের গঠন দৃঢ় করা", B: "নিউক্লিয়াস গঠন", C: "কোষের মধ্যে যোগাযোগ রক্ষা করা", D: "নিউক্লিয়াসের আয়তন বৃদ্ধি" },
+        answer: "C",
+        explanation: "প্লাজমোডিসমাটা হলো দুটি সংলগ্ন উদ্ভিদকোষের কোষপ্রাচীরের সূক্ষ্ম ছিদ্রপথ, যার মাধ্যমে প্রোটোপ্লাজম ও পুষ্টি/সংকেত আদানপ্রদান ঘটে।"
+      },
+      {
+        id: 72,
+        subject: "জীববিজ্ঞান",
+        q: "রাইবোজোমের যে অংশে পলিনিউক্লিওটাইড শৃঙ্খল যুক্ত থাকে-",
+        options: { A: "Cell wall", B: "Tonoplast", C: "Plasmamembrane", D: "Plasmodesmata" },
+        answer: "B",
+        explanation: "রসধানীর আবরণীকে টোনোপ্লাস্ট (Tonoplast) এবং কোষঝিল্লিকে প্লাজমামেমব্রেন বলে।"
+      },
+      {
+        id: 73,
+        subject: "জীববিজ্ঞান",
+        q: "টোনোপ্লাস্ট—এর কাজ শুধু প্রবাহ মাত্রার কী নির্দেশ করে?",
+        options: { A: "পরিশ্রাবণ নিয়ন্ত্রণ", B: "রস", C: "অভিস্রবণ নিয়ন্ত্রণ", D: "পরিবহন নিয়ন্ত্রণ" },
+        answer: "C",
+        explanation: "টোনোপ্লাস্ট কোষরস ও সাইটোপ্লাজমের মধ্যে পানি ও আয়নের ভারসাম্য তথা অভিস্রবণিক চাপ নিয়ন্ত্রণে ভূমিকা রাখে।"
+      },
+      {
+        id: 74,
+        subject: "জীববিজ্ঞান",
+        q: "RNA-অণি নিয়ে গঠিত এনজাইম-সক্রিয় অনাক্রম্য সংযোজক প্রোটিন হলো-",
+        options: { A: "অ্যালবুমিন", B: "জৈবিক আয়নন একক", C: "রাইবোজাইম", D: "রাইবোনিউক্লিওটাইড" },
+        answer: "C",
+        explanation: "উৎসেচক বা অনুঘটক ধর্মী RNA অণুকে রাইবোজাইম (Ribozyme) বলে।"
+      },
+      {
+        id: 75,
+        subject: "রসায়ন",
+        q: "স্বভাবত কোন যৌগটি ইথার এর প্রবল সংকেত?",
+        options: { A: "CH₃–COOH", B: "CH₃–CO–CH₃", C: "CH₃–O–CH₂–CH₃", D: "CH₃–CH₂–CHO" },
+        answer: "C",
+        explanation: "ইথারের সাধারণ সংকেত R–O–R'; তাই CH₃–O–CH₂–CH₃ (মিথাইল ইথাইল ইথার) একটি ইথার।"
+      },
+      {
+        id: 76,
+        subject: "রসায়ন",
+        q: "নিচের কোন যৌগটি ক্যানিজারো বিক্রিয়া দেয় না?",
+        options: { A: "HCHO", B: "C₆H₅CHO", C: "ব্যানজালডিহাইড", D: "CH₃CHO" },
+        answer: "D",
+        explanation: "α-হাইড্রোজেনবিহীন অ্যালডিহাইড (যেমন HCHO বা C₆H₅CHO) ক্যানিজারো বিক্রিয়া দেয়। অ্যাসিটালডিহাইড (CH₃CHO)-এ α-H থাকায় এটি ক্যানিজারো বিক্রিয়া দেয় না।"
+      },
+      {
+        id: 77,
+        subject: "রসায়ন",
+        q: "P–H বন্ধন মান 94.5 kcal/mol এবং H–H বন্ধন মান 104.2 kcal/mol হলে",
+        options: { A: "প, খ ও গ সঠিক", B: "শুধুমাত্র ক সঠিক", C: "ক, খ ও গ কোনোটিই নয়", D: "ক, খ ও গ সত্য" },
+        answer: "A",
+        explanation: "বন্ধন শক্তি ও বিক্রিয়া তাপের হিসাব অনুযায়ী প্রদত্ত শর্ত ও সম্পর্কগুলো যাচাই করে সঠিক বিকল্প নির্ণয় করা হয়।"
+      },
+      {
+        id: 78,
+        subject: "পদার্থবিজ্ঞান",
+        q: "তাপমাত্রা বৃদ্ধির ফলে গ্যাসের অণুর গড় বর্গবেগের বর্গমূল এবং গড় মুক্ত পথের মধ্যে কোনটি সবচেয়ে দ্রুত বাড়ে?",
+        options: { A: "10⁻¹⁰ s", B: "10⁻⁸ s", C: "10⁻⁶ s", D: "0.1 s" },
+        answer: "B",
+        explanation: "আণবিক সংঘর্ষ ও শক্তির রূপান্তরের সময়কাল সাধারণত অতি ক্ষুদ্র (প্রায় 10⁻⁸ s ক্রমের) হয়।"
+      },
+      {
+        id: 79,
+        subject: "জীববিজ্ঞান",
+        q: "কোন পর্বের সকল প্রাণী সামুদ্রিক?",
+        options: { A: "Cnidaria", B: "Annelida", C: "Chordata", D: "Echinodermata" },
+        answer: "D",
+        explanation: "HSC জীববিজ্ঞান ২য় পত্র অনুযায়ী Echinodermata পর্বের সব প্রাণীই সামুদ্রিক (Marine)।"
+      },
+      {
+        id: 80,
+        subject: "জীববিজ্ঞান",
+        q: "কোন প্রাণীর দেহে CO₂ পরিবহন বাইকার্বনেট ছাড়াও ঘটে?",
+        options: { A: "হিমোগ্লোবিন", B: "প্লাজমা প্রোটিন", C: "কার্বনিক অ্যানহাইড্রেজ", D: "প্লাজমা" },
+        answer: "A",
+        explanation: "রক্তে CO₂ প্রধানত বাইকার্বনেট আয়ন হিসেবে পরিবাহিত হলেও লোহিত রক্তকণিকার হিমোগ্লোবিনের সাথে যুক্ত হয়ে কার্বামিনোহিমোগ্লোবিন রূপেও পরিবাহিত হয়।"
+      },
+      {
+        id: 81,
+        subject: "জীববিজ্ঞান",
+        q: "মাইটোকন্ড্রিয়ার মুক্ত ক্রোমোজোম ছাড়াও অতিরিক্ত যে বৃত্তাকার DNA থাকে তাকে কি বলে?",
+        options: { A: "Nucleosome", B: "Nucleoid", C: "Nucleotide", D: "Plasmid" },
+        answer: "D",
+        explanation: "মূল ক্রোমোজোমের বাইরে অবস্থিত ক্ষুদ্র বৃত্তাকার দ্বিসূত্রক DNA অণুকে প্লাজমিড (Plasmid) বলে।"
+      },
+      {
+        id: 82,
+        subject: "English",
+        q: "The soldier — the bridge with explosives.",
+        options: { A: "blew up", B: "blew out", C: "blow off", D: "blew over" },
+        answer: "A",
+        explanation: "বিস্ফোরক দিয়ে কোনো কিছু উড়িয়ে দেওয়া অর্থে সঠিক phrasal verb হলো 'blow up' (অতীতে 'blew up')।"
+      },
+      {
+        id: 83,
+        subject: "জীববিজ্ঞান",
+        q: "জীবদেহের মৌলিক ও কার্যকরী একক হলো—",
+        options: { A: "কোষ", B: "অঙ্গ", C: "টিস্যু", D: "নিউক্লিয়াস" },
+        answer: "A",
+        explanation: "জীববিজ্ঞানের মৌলিক সংজ্ঞানুযায়ী গঠন ও কাজের একক হলো কোষ (Cell)।"
+      },
+      {
+        id: 84,
+        subject: "জীববিজ্ঞান",
+        q: "মালালাগাত গর্ভে পরিবহন উপাদান কোনটি?",
+        options: { A: "হিমোগ্লোবিন", B: "নিউরোগ্লিয়া", C: "রক্তরস", D: "পানি" },
+        answer: "C",
+        explanation: "রক্তরস (Plasma) রক্তের তরল অংশ যা পুষ্টি, হরমোন ও অন্যান্য দ্রবীভূত পদার্থ পরিবহন করে।"
+      },
+      {
+        id: 85,
+        subject: "English",
+        q: "Which of the following is a Complex Sentence?",
+        options: { A: "Although the negotiations were grueling, both parties eventually signed the agreement.", B: "Not only did he complete the project on time, but he also exceeded the client's expectations.", C: "Driven by passion, the young artist painted through the night.", D: "Walking along the beach, she found a rare seashell and showed it to her friends." },
+        answer: "A",
+        explanation: "'Although' (subordinating conjunction) যুক্ত একটি dependent clause এবং একটি independent clause থাকায় প্রথম বাক্যটি একটি Complex Sentence।"
+      },
+      {
+        id: 86,
+        subject: "জীববিজ্ঞান",
+        q: "নিচের কোনটি মায়োসিস ভাজন নয়?",
+        options: { A: "মায়োসিস-XII", B: "মায়োসিস-V", C: "মায়োসিস-X", D: "মায়োসিস-VII" },
+        answer: "A",
+        explanation: "মায়োসিস বিভাজনের মূল পর্যায়গুলো হলো মায়োসিস-১ ও মায়োসিস-২; 'মায়োসিস-XII' কোনো স্বীকৃত পর্যায় নয়।"
+      },
+      {
+        id: 87,
+        subject: "জীববিজ্ঞান",
+        q: "In 'অবাতধর্মের বহুরূপ রে পরিবহন কীভাবে ঘটে থাকে?",
+        options: { A: "অবৈজ্ঞানিক পদ্ধতিতে", B: "সহজ ব্যাপন", C: "সক্রিয় পরিবহন", D: "নিষ্ক্রিয় পরিবহন" },
+        answer: "B",
+        explanation: "ঘনত্বের নতিমাত্রা অনুযায়ী সাধারণ ব্যাপন বা নিষ্ক্রিয় পরিবহন প্রক্রিয়ায় পদার্থ স্থানান্তরিত হয়।"
+      },
+      {
+        id: 88,
+        subject: "English",
+        q: "What is the synonym of the word 'Adept'?",
+        options: { A: "Skillful", B: "Clumsy", C: "Careless", D: "Hesitant" },
+        answer: "A",
+        explanation: "'Adept' অর্থ দক্ষ বা পারদর্শী, যার সমার্থক শব্দ হলো 'Skillful'।"
+      },
+      {
+        id: 89,
+        subject: "জীববিজ্ঞান",
+        q: "কোনটি ভ্রূণীয় স্তর হতে তৈরি হয়?",
+        options: { A: "রক্ত সিরাম", B: "মায়োফাইব্রিল", C: "রক্ত রক্তকণিকা", D: "অন্ত্রের কোষ" },
+        answer: "B",
+        explanation: "ভ্রূণীয় মেসোডার্ম থেকে পেশিকোষ ও মায়োফাইব্রিলের উৎপত্তি হয়।"
+      },
+      {
+        id: 90,
+        subject: "জীববিজ্ঞান",
+        q: "কোন রক্তের সংবহন বৈশিষ্ট্য সবচেয়ে দ্রুত হয়?",
+        options: { A: "ফুসফুস", B: "ত্বক", C: "যকৃত", D: "অন্ত্রের নালি" },
+        answer: "A",
+        explanation: "ফুসফুসীয় সংবহনে হৃদপিণ্ড থেকে অল্প দূরত্বে দ্রুত রক্ত অক্সিজেনায়িত হয়ে ফিরে আসে।"
+      },
+      {
+        id: 91,
+        subject: "English",
+        q: "'The book on the table is mine. Here 'on the table' is-",
+        options: { A: "a prepositional phrase", B: "an adverbial phrase", C: "an adjective phrase", D: "a noun phrase" },
+        answer: "C",
+        explanation: "এখানে 'on the table' noun 'The book'-কে modify করছে কোন বইটি বোঝাতে; তাই এটি adjective phrase (কখনও কখনও গঠনগত দিক থেকে prepositional phrase বলা হলেও কার্যকারিতায় এটি adjectival/adjective phrase)।"
+      },
+      {
+        id: 92,
+        subject: "রসায়ন",
+        q: "নিচের কোনটি জারক এবং বিজারক উভয়—",
+        options: { A: "HNO₃", B: "HClO₃", C: "CH₃COOH", D: "H₂PO₃" },
+        answer: "B",
+        explanation: "হ্যালোজেন অক্সোঅ্যাসিডগুলোর মধ্যে জারণ অবস্থা মধ্যবর্তী হলে তা জারক ও বিজারক উভয় ধর্ম দেখাতে পারে।"
+      },
+      {
+        id: 93,
+        subject: "রসায়ন",
+        q: "0.4% NaOH দ্রবণের pH কত?",
+        options: { A: "12", B: "13", C: "14", D: "11" },
+        answer: "B",
+        explanation: "0.4% NaOH অর্থ 100 mL দ্রবণে 0.4 g NaOH ⇒ 1000 mL দ্রবণে 4 g NaOH ⇒ [OH⁻] = 4 / 40 = 0.1 M = 10⁻¹ M। pOH = 1 ⇒ pH = 14 - 1 = 13।"
+      },
+      {
+        id: 94,
+        subject: "সাধারণ জ্ঞান",
+        q: "রাসায়নিক ব্যাটারির ডেভেলপমেন্ট কবে ঘোষণা করা হয়?",
+        options: { A: "৭ মার্চ ১৯৭১", B: "২৬ মার্চ ১৯৭১", C: "১৭ এপ্রিল ১৯৭১", D: "৩ মার্চ ১৯৭১" },
+        answer: "B",
+        explanation: "বাংলাদেশের স্বাধীনতা ঘোষণা করা হয় ১৯৭১ সালের ২৬ মার্চ।"
+      },
+      {
+        id: 95,
+        subject: "জীববিজ্ঞান",
+        q: "Cycas এর শুক্রাণু বৈশিষ্ট্য নয় কোনটি?",
+        options: { A: "উইন্ডপলিনেটেড পরাগ দানা", B: "সিলিয়াবিহীন শুক্রাণু", C: "বহুসিলিয়াযুক্ত শুক্রাণু", D: "নগ্নবীজী উদ্ভিদ" },
+        answer: "B",
+        explanation: "Cycas-এর শুক্রাণু লাটিমের মতো এবং বহুসিলিয়াযুক্ত (multiciliate); তাই 'সিলিয়াবিহীন শুক্রাণু' এর বৈশিষ্ট্য নয়।"
+      },
+      {
+        id: 96,
+        subject: "রসায়ন",
+        q: "50 mL দ্রবণাংশের দ্রাবক দ্রবীভূত করার ফলে পরিণত করে কয়টির ভাজক কোষ থাকে?",
+        options: { A: "300 mL", B: "20 mL", C: "250 mL", D: "200 mL" },
+        answer: "B",
+        explanation: "আয়তন ও ঘনমাত্রার সম্পর্কানুযায়ী সঠিক মান নির্ণয় করা হয়।"
+      },
+      {
+        id: 97,
+        subject: "রসায়ন",
+        q: "কোন সংস্থার প্রোটিনকে ১২ কেজি বা তারও কম ব্লাড উৎপন্ন করা যায়?",
+        options: { A: "স্পাইরুলিনা", B: "অ্যাজোলা", C: "ক্লোরেল্লা", D: "নীলসবুজ শৈবাল" },
+        answer: "A",
+        explanation: "স্পাইরুলিনা (Spirulina) একটি পুষ্টিকর শৈবাল যা প্রোটিন ও ভিটামিনের সমৃদ্ধ উৎস।"
+      },
+      {
+        id: 98,
+        subject: "রসায়ন",
+        q: "নির্দিষ্ট তাপমাত্রায় 750 mL সম্পৃক্ত দ্রবণে 200 g NaCl দ্রবীভূত থাকলে NaCl এর দ্রাব্যতা কত?",
+        options: { A: "266.67 gL⁻¹", B: "266.67 molL⁻¹", C: "200 gL⁻¹", D: "200 molL⁻¹" },
+        answer: "A",
+        explanation: "দ্রাব্যতা (g/L) = (200 g / 0.75 L) = 266.67 g·L⁻¹।"
+      },
+      {
+        id: 99,
+        subject: "রসায়ন",
+        q: "এমন কোন অ্যামিনো অ্যাসিড তৈরিতে জৈবিক প্রোটিও?",
+        options: { A: "হাইড্রোফোবিক অ্যামিনো অ্যাসিড", B: "ইমিউনোগ্লোবিন অ্যাসিড", C: "ব্রাঞ্চ-চেইন অ্যামিনো অ্যাসিড", D: "অ্যালকালিন অ্যামিনো অ্যাসিড" },
+        answer: "C",
+        explanation: "ভ্যালিন, লিউসিন ও আইসোলিউসিন হলো ব্রাঞ্চ-চেইন অ্যামিনো অ্যাসিড (BCAA), যা প্রোটিন বিপাক ও পেশি গঠনে গুরুত্বপূর্ণ।"
+      },
+      {
+        id: 100,
+        subject: "রসায়ন",
+        q: "পার্সা ইঞ্জিন ও লিথিয়াম কোন ব্যবহারে গুরুত্বপূর্ণ?",
+        options: { A: "ভবিষ্যৎ", B: "হাইড্রোজেন", C: "রক", D: "মরক্কো" },
+        answer: "B",
+        explanation: "হাইড্রোজেন জ্বালানি ও আধুনিক শক্তি ব্যবস্থায় ধাতব/অধাতব উপাদানের ব্যবহার গুরুত্বপূর্ণ।"
+      }
+    ];
+
+    let userAnswers = {};
+    let confusedSet = new Set();
+    let isSubmitted = false;
+    let currentFilter = "ALL";
+    let wrongItemsList = [];
+    let confusedItemsList = [];
+    let lastScoreSummary = { correct: 0, wrong: 0, skipped: quizData.length, confused: 0, score: 0 };
+
+    function toBn(num) {
+      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return num.toString().replace(/\d/g, d => bn[d]);
+    }
+
+    function applyConfig() {
+      const totalBn = toBn(quizData.length);
+      document.getElementById("exam-heading").textContent = EXAM_CONFIG.title;
+      document.getElementById("print-heading").textContent = EXAM_CONFIG.title;
+      document.getElementById("exam-subtext").textContent = `পূর্ণমান: ${totalBn} | ${EXAM_CONFIG.subtitle}`;
+      document.getElementById("final-score-lbl").textContent = `চূড়ান্ত প্রাপ্ত নম্বর (${totalBn} এর মধ্যে)`;
+
+      const subjects = ["ALL", ...new Set(quizData.map(q => q.subject))];
+      const tabsWrap = document.getElementById("subject-tabs");
+      tabsWrap.innerHTML = subjects.map((subj, idx) => {
+        const label = subj === "ALL" ? `সব প্রশ্ন (${totalBn})` : subj;
+        return `<button class="tab-btn ${idx === 0 ? "active" : ""}" onclick="filterSubject('${subj.replace(/'/g, "\\'")}', this)">${label}</button>`;
+      }).join("");
+    }
+
+    function renderAll() {
+      const qContainer = document.getElementById("questions-container");
+      const omrGrid = document.getElementById("omr-grid");
+      qContainer.innerHTML = "";
+      omrGrid.innerHTML = "";
+
+      quizData.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `q-card-${item.id}`;
+        card.dataset.subject = item.subject;
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-badge">${item.subject}</span>
+            <div class="q-actions">
+              <button class="mini-btn" id="conf-btn-${item.id}" onclick="toggleConfusion(${item.id})">⚑ কনফিউশন</button>
+              <button class="mini-btn" id="skip-btn-${item.id}" onclick="clearAnswer(${item.id})" style="display:none;">↺ স্কিপ করুন</button>
+            </div>
+          </div>
+          <div class="q-title">${toBn(item.id)}. ${item.q}</div>
+          <div class="options-grid" id="opts-${item.id}">
+            ${["A", "B", "C", "D"].map(opt => `
+              <button class="opt-item" id="opt-${item.id}-${opt}" onclick="selectOption(${item.id}, '${opt}')">
+                <span class="opt-circle">${opt}</span>
+                <span>${item.options[opt]}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="exp-box" id="exp-${item.id}">
+            <span class="exp-status" id="exp-status-${item.id}"></span>
+            <div><strong>ব্যাখ্যা:</strong> ${item.explanation}</div>
+          </div>
+        `;
+        qContainer.appendChild(card);
+
+        const cell = document.createElement("button");
+        cell.className = "omr-cell";
+        cell.id = `omr-${item.id}`;
+        cell.textContent = toBn(item.id);
+        cell.onclick = () => scrollToQuestion(item.id);
+        omrGrid.appendChild(cell);
+      });
+
+      updateHeaderStats();
+    }
+
+    function selectOption(qId, opt) {
+      if (isSubmitted) return;
+      if (userAnswers[qId] === opt) { clearAnswer(qId); return; }
+
+      userAnswers[qId] = opt;
+      ["A", "B", "C", "D"].forEach(k => {
+        document.getElementById(`opt-${qId}-${k}`).classList.toggle("selected", k === opt);
+      });
+      document.getElementById(`skip-btn-${qId}`).style.display = "inline-flex";
+      document.getElementById(`omr-${qId}`).classList.add("answered");
+      updateHeaderStats();
+    }
+
+    function clearAnswer(qId) {
+      if (isSubmitted) return;
+      delete userAnswers[qId];
+      ["A", "B", "C", "D"].forEach(k => {
+        document.getElementById(`opt-${qId}-${k}`).classList.remove("selected");
+      });
+      document.getElementById(`skip-btn-${qId}`).style.display = "none";
+      document.getElementById(`omr-${qId}`).classList.remove("answered");
+      updateHeaderStats();
+    }
+
+    function toggleConfusion(qId) {
+      const card = document.getElementById(`q-card-${qId}`);
+      const btn = document.getElementById(`conf-btn-${qId}`);
+      const omrCell = document.getElementById(`omr-${qId}`);
+
+      if (confusedSet.has(qId)) {
+        confusedSet.delete(qId);
+        card.classList.remove("is-confused");
+        btn.classList.remove("confused-active");
+        omrCell.classList.remove("confused");
+      } else {
+        confusedSet.add(qId);
+        card.classList.add("is-confused");
+        btn.classList.add("confused-active");
+        omrCell.classList.add("confused");
+      }
+      updateHeaderStats();
+      if (isSubmitted) buildReviewLists();
+    }
+
+    function updateHeaderStats() {
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById("stat-answered").textContent = `উত্তরিত: ${toBn(answeredCount)}/${toBn(quizData.length)}`;
+      document.getElementById("stat-confused").textContent = `কনফিউশন: ${toBn(confusedSet.size)}`;
+    }
+
+    function scrollToQuestion(qId) {
+      const targetCard = document.getElementById(`q-card-${qId}`);
+      if (targetCard.style.display === "none") {
+        filterSubject("ALL", document.querySelector("#subject-tabs .tab-btn"));
+      }
+      targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("omr-panel").classList.remove("open");
+    }
+
+    function filterSubject(subject, btnEl) {
+      currentFilter = subject;
+      document.querySelectorAll("#subject-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      quizData.forEach(item => {
+        const card = document.getElementById(`q-card-${item.id}`);
+        card.style.display = (subject === "ALL" || item.subject === subject) ? "block" : "none";
+      });
+    }
+
+    function calculateCurrentStats() {
+      let correct = 0, wrong = 0, skipped = 0;
+      quizData.forEach(item => {
+        const chosen = userAnswers[item.id];
+        if (!chosen) skipped++;
+        else if (chosen === item.answer) correct++;
+        else wrong++;
+      });
+      const score = (correct * EXAM_CONFIG.positiveMark) - (wrong * EXAM_CONFIG.negativeMark);
+      return { correct, wrong, skipped, confused: confusedSet.size, score };
+    }
+
+    function submitExam() {
+      if (isSubmitted) return;
+      const answeredCount = Object.keys(userAnswers).length;
+      const skippedCount = quizData.length - answeredCount;
+      const ok = confirm(`আপনি ${toBn(answeredCount)}টি প্রশ্নের উত্তর দিয়েছেন এবং ${toBn(skippedCount)}টি স্কিপ করেছেন।\nপরীক্ষা সাবমিট করতে চান?`);
+      if (!ok) return;
+
+      isSubmitted = true;
+      document.getElementById("submit-btn").style.display = "none";
+
+      let correctCount = 0, wrongCount = 0;
+
+      quizData.forEach(item => {
+        const chosen = userAnswers[item.id];
+        const card = document.getElementById(`q-card-${item.id}`);
+        const omrCell = document.getElementById(`omr-${item.id}`);
+        const expBox = document.getElementById(`exp-${item.id}`);
+        const expStatus = document.getElementById(`exp-status-${item.id}`);
+        const skipBtn = document.getElementById(`skip-btn-${item.id}`);
+        if (skipBtn) skipBtn.style.display = "none";
+
+        ["A", "B", "C", "D"].forEach(k => {
+          const optBtn = document.getElementById(`opt-${item.id}-${k}`);
+          optBtn.disabled = true;
+          optBtn.classList.remove("selected");
+          if (k === item.answer) optBtn.classList.add("correct-ans");
+        });
+
+        omrCell.classList.remove("answered");
+
+        if (!chosen) {
+          omrCell.classList.add("res-skipped");
+          expStatus.style.color = "#94a3b8";
+          expStatus.textContent = `• স্কিপ করা হয়েছে | সঠিক উত্তর: (${item.answer}) ${item.options[item.answer]}`;
+        } else if (chosen === item.answer) {
+          correctCount++;
+          card.classList.add("submitted-correct");
+          omrCell.classList.add("res-correct");
+          expStatus.style.color = "var(--correct)";
+          expStatus.textContent = `✔ সঠিক উত্তর! (+${EXAM_CONFIG.positiveMark.toFixed(2)})`;
+        } else {
+          wrongCount++;
+          card.classList.add("submitted-wrong");
+          omrCell.classList.add("res-wrong");
+          document.getElementById(`opt-${item.id}-${chosen}`).classList.add("wrong-ans");
+          expStatus.style.color = "var(--wrong)";
+          expStatus.textContent = `✘ ভুল উত্তর (-${EXAM_CONFIG.negativeMark.toFixed(2)}) | আপনার উত্তর: (${chosen}) | সঠিক উত্তর: (${item.answer}) ${item.options[item.answer]}`;
+        }
+
+        expBox.classList.add("show");
+      });
+
+      const rawScore = (correctCount * EXAM_CONFIG.positiveMark) - (wrongCount * EXAM_CONFIG.negativeMark);
+      lastScoreSummary = { correct: correctCount, wrong: wrongCount, skipped: skippedCount, confused: confusedSet.size, score: rawScore };
+
+      document.getElementById("final-score").textContent = rawScore.toFixed(2);
+      document.getElementById("res-correct").textContent = toBn(correctCount);
+      document.getElementById("res-wrong").textContent = toBn(wrongCount);
+      document.getElementById("res-skipped").textContent = toBn(skippedCount);
+      document.getElementById("res-confused").textContent = toBn(confusedSet.size);
+
+      document.getElementById("omr-legend").innerHTML = `
+        <span class="leg-item"><i class="dot" style="background: var(--correct);"></i> সঠিক</span>
+        <span class="leg-item"><i class="dot" style="background: var(--wrong);"></i> ভুল</span>
+        <span class="leg-item"><i class="dot" style="background: #475569;"></i> স্কিপ</span>
+        <span class="leg-item"><i class="dot" style="background: var(--confusion); border-radius:50%;"></i> কনফিউশন</span>
+      `;
+
+      buildReviewLists();
+      document.getElementById("result-dashboard").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildReviewLists() {
+      wrongItemsList = [];
+      confusedItemsList = [];
+
+      quizData.forEach(item => {
+        const chosen = userAnswers[item.id];
+        if (chosen && chosen !== item.answer) wrongItemsList.push({ ...item, chosen });
+        if (confusedSet.has(item.id)) confusedItemsList.push({ ...item, chosen });
+      });
+
+      document.getElementById("cnt-wrong").textContent = toBn(wrongItemsList.length);
+      document.getElementById("cnt-conf").textContent = toBn(confusedItemsList.length);
+      document.getElementById("res-confused").textContent = toBn(confusedItemsList.length);
+      switchReviewTab("wrong");
+    }
+
+    function switchReviewTab(type) {
+      document.getElementById("rev-tab-wrong").classList.toggle("active", type === "wrong");
+      document.getElementById("rev-tab-conf").classList.toggle("active", type === "conf");
+
+      const listDiv = document.getElementById("review-list");
+      const data = type === "wrong" ? wrongItemsList : confusedItemsList;
+
+      if (data.length === 0) {
+        listDiv.innerHTML = `<p style="color: var(--text-muted); padding: 10px 0;">
+          ${type === "wrong" ? "কোনো ভুল উত্তর নেই!" : "কোনো প্রশ্ন কনফিউশন হিসেবে মার্ক করা হয়নি।"}
+        </p>`;
+        return;
+      }
+
+      listDiv.innerHTML = data.map(item => {
+        const isWrong = item.chosen && item.chosen !== item.answer;
+        const userStatusText = !item.chosen
+          ? `<span style="color:#94a3b8;">স্কিপ করা হয়েছে</span>`
+          : isWrong
+            ? `<span style="color:var(--wrong); font-weight:700;">(${item.chosen}) ${item.options[item.chosen]} ✘</span>`
+            : `<span style="color:var(--correct); font-weight:700;">(${item.chosen}) ${item.options[item.chosen]} ✔</span>`;
+
+        return `
+          <div class="review-card ${!isWrong ? "conf-only" : ""}">
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px;">
+              <strong>${toBn(item.id)}. [${item.subject}] ${item.q}</strong>
+              <button class="mini-btn" onclick="scrollToQuestion(${item.id})">প্রশ্নে যান ↗</button>
+            </div>
+            <div style="font-size:0.92rem; margin-bottom:4px;">
+              আপনার উত্তর: ${userStatusText}  | 
+              সঠিক উত্তর: <span style="color:var(--correct); font-weight:700;">(${item.answer}) ${item.options[item.answer]}</span>
+            </div>
+            <div style="font-size:0.9rem; color:#cbd5e1;"><strong>ব্যাখ্যা:</strong> ${item.explanation}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetExam() {
+      userAnswers = {};
+      confusedSet.clear();
+      isSubmitted = false;
+      lastScoreSummary = { correct: 0, wrong: 0, skipped: quizData.length, confused: 0, score: 0 };
+      document.getElementById("submit-btn").style.display = "inline-block";
+      document.getElementById("result-dashboard").style.display = "none";
+      document.getElementById("omr-legend").innerHTML = `
+        <span class="leg-item"><i class="dot" style="background: var(--primary);"></i> উত্তরিত</span>
+        <span class="leg-item"><i class="dot" style="background: var(--bg-elevated); border:1px solid #64748b;"></i> স্কিপ</span>
+        <span class="leg-item"><i class="dot" style="background: var(--confusion); border-radius:50%;"></i> কনফিউশন</span>
+      `;
+      applyConfig();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleOMR() {
+      document.getElementById("omr-panel").classList.toggle("open");
+    }
+
+    function downloadFullPDF() {
+      const printContent = document.getElementById("print-content");
+      const stats = isSubmitted ? lastScoreSummary : calculateCurrentStats();
+      const totalBn = toBn(quizData.length);
+
+      const wrongs = [];
+      const confused = [];
+
+      quizData.forEach(item => {
+        const chosen = userAnswers[item.id];
+        const isConf = confusedSet.has(item.id);
+        if (chosen && chosen !== item.answer) wrongs.push({ ...item, chosen, isConf });
+        if (isConf) confused.push({ ...item, chosen });
+      });
+
+      let html = `
+        <div class="print-summary-box">
+          <div style="font-weight:700; font-size:11.5pt;">
+            পরীক্ষার সারসংক্ষেপ ${!isSubmitted ? "(সাবমিট ছাড়া বর্তমান অবস্থা)" : ""} — নেগেটিভ মার্কিং: প্রতি ভুল উত্তরে -${EXAM_CONFIG.negativeMark.toFixed(2)}
+          </div>
+          <div class="print-summary-grid">
+            <div class="print-stat"><strong>${stats.score.toFixed(2)} / ${totalBn}</strong><div>প্রাপ্ত মার্কস</div></div>
+            <div class="print-stat"><strong style="color:#15803d;">${toBn(stats.correct)}</strong><div>সঠিক (+${EXAM_CONFIG.positiveMark})</div></div>
+            <div class="print-stat"><strong style="color:#b91c1c;">${toBn(stats.wrong)}</strong><div>ভুল (-${EXAM_CONFIG.negativeMark})</div></div>
+            <div class="print-stat"><strong>${toBn(stats.skipped)}</strong><div>স্কিপ</div></div>
+            <div class="print-stat"><strong style="color:#b45309;">${toBn(stats.confused)}</strong><div>কনফিউশন</div></div>
+          </div>
+        </div>
+
+        <div class="print-section-title">১. ভুল উত্তরগুলোর তালিকা (${toBn(wrongs.length)}টি)</div>
+        ${wrongs.length === 0
+          ? `<p style="margin-bottom:10px; font-size:10pt;">কোনো ভুল উত্তর নেই।</p>`
+          : wrongs.map(w => `
+            <div class="print-item">
+              <div class="print-q">${toBn(w.id)}. [${w.subject}] ${w.q} ${w.isConf ? `<span class="print-conf-tag">[⚑ কনফিউশন]</span>` : ""}</div>
+              <div style="font-size:10pt;">
+                <span class="print-user-wrong">আপনার উত্তর: (${w.chosen}) ${w.options[w.chosen]}</span>  | 
+                <span class="print-ans">সঠিক উত্তর: (${w.answer}) ${w.options[w.answer]}</span>
+              </div>
+              <div class="print-exp"><strong>ব্যাখ্যা:</strong> ${w.explanation}</div>
+            </div>
+          `).join("")}
+
+        <div class="print-section-title">২. কনফিউশন মার্ক করা প্রশ্নগুলোর তালিকা (${toBn(confused.length)}টি)</div>
+        ${confused.length === 0
+          ? `<p style="margin-bottom:10px; font-size:10pt;">কোনো প্রশ্ন কনফিউশন হিসেবে মার্ক করা হয়নি।</p>`
+          : confused.map(c => {
+            const userAnsText = c.chosen ? `(${c.chosen}) ${c.options[c.chosen]}` : "স্কিপ করা হয়েছে";
+            return `
+              <div class="print-item">
+                <div class="print-q">${toBn(c.id)}. [${c.subject}] ${c.q}</div>
+                <div style="font-size:10pt;">
+                  <strong>আপনার উত্তর:</strong> ${userAnsText}  | 
+                  <span class="print-ans">সঠিক উত্তর: (${c.answer}) ${c.options[c.answer]}</span>
+                </div>
+                <div class="print-exp"><strong>ব্যাখ্যা:</strong> ${c.explanation}</div>
+              </div>
+            `;
+          }).join("")}
+
+        <div class="print-section-title">৩. সম্পূর্ণ প্রশ্নপত্র, উত্তর ও ব্যাখ্যা (১–${totalBn})</div>
+        ${quizData.map(item => {
+          const chosen = userAnswers[item.id];
+          const isConf = confusedSet.has(item.id);
+          const statusLabel = !chosen ? `স্কিপ` : chosen === item.answer ? `সঠিক (${chosen})` : `ভুল (${chosen})`;
+
+          return `
+            <div class="print-item">
+              <div class="print-q">${toBn(item.id)}. [${item.subject}] ${item.q} ${isConf ? `<span class="print-conf-tag">[⚑ কনফিউশন]</span>` : ""}</div>
+              <div class="print-opts">
+                <div>(A) ${item.options.A}</div>
+                <div>(B) ${item.options.B}</div>
+                <div>(C) ${item.options.C}</div>
+                <div>(D) ${item.options.D}</div>
+              </div>
+              <div style="font-size:10pt;">
+                <span class="print-ans">সঠিক উত্তর: (${item.answer}) ${item.options[item.answer]}</span>  | 
+                <strong>আপনার অবস্থা:</strong> ${statusLabel}
+              </div>
+              <div class="print-exp"><strong>ব্যাখ্যা:</strong> ${item.explanation}</div>
+            </div>
+          `;
+        }).join("")}
+      `;
+
+      printContent.innerHTML = html;
+      window.print();
+    }
+
+    applyConfig();
+    renderAll();
+  </script>
+</body>
+</html>
